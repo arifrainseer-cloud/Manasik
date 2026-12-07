@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manasik Haji & Umrah</title>
+<style>
+@font-face{font-family:"KFGQPC HAFS Uthmanic Script";src:url(fonts/kfgqpc-hafs.ttf) format("truetype");unicode-range:U+0600-060B,U+060D-061A,U+061C-061E,U+0620-06D3,U+06D5-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Amiri;font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Amiri;font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url(fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url(fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+</style>
+<style>
+/* VOICE everyday learning: tenang, tertib, seperti buku manasik resmi yang rapi
+   IDEA kitab manasik bertingkat + peta perjalanan ibadah dari miqat sampai wada'
+   PICTURE jalur manasik di atas pita hitam kiswah: setiap stasiun bisa diklik (emas = rukun, cincin = wajib)
+   COLOUR putih ihram sebagai dasar, hitam kiswah, emas kaligrafi sebagai aksen, merah bata untuk konsekuensi
+   TYPE Plus Jakarta Sans 800 + Plus Jakarta Sans; Amiri untuk teks Arab
+   LAYOUT laptop: judul, pita jalur penuh, lalu daftar isi kiri + isi kanan; ponsel: judul, jalur bergeser, tombol daftar isi, isi */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121210);--ink:light-dark(#191815,#ecebe6);--mut:light-dark(#5d5a52,#a9a69d);--line:light-dark(#e4e1d9,#2e2d29);--pan:light-dark(#f6f4ef,#1b1a17);--kis:light-dark(#141311,#0a0a09);--gold:light-dark(#9a6d14,#d9ad55);--goldb:#d9ad55;--red:light-dark(#a8321f,#ff9a85);--redb:light-dark(#fbeee9,#2a1916);--dam:light-dark(#fdf6e6,#262014);--ok:light-dark(#2d5a7a,#9cc6e6);--okb:light-dark(#eef4f8,#16202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold);text-underline-offset:3px}
+.band{padding:clamp(22px,3.4vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;font-weight:800}
+header p{margin:0;color:var(--mut);max-width:62ch}
+header .by{margin-top:10px;color:var(--ink);font-size:15px}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:14px;padding:22px 16px 34px}
+footer b{color:var(--ink)}
+.route{background:var(--kis);color:#f3efe4;padding:22px max(5vw,16px) 18px}
+.route .scroll{overflow-x:auto;padding-bottom:6px}
+.track{display:flex;min-width:860px;max-width:1240px;margin:0 auto;position:relative}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:3px;background:linear-gradient(90deg,#5b4a26,var(--goldb),#5b4a26)}
+.st{flex:1;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:6px 4px 4px;border-radius:10px;position:relative}
+.st:hover,.st:focus-visible{background:#ffffff14;outline:none}
+.st:focus-visible{box-shadow:0 0 0 2px var(--goldb)}
+.dot{display:block;width:28px;height:28px;margin:4px auto 8px;border-radius:50%;border:3px solid var(--goldb);background:var(--kis);position:relative}
+.dot.r{background:var(--goldb);box-shadow:0 0 0 5px #d9ad5530}
+.dot.s{width:16px;height:16px;margin:10px auto 14px;border-color:#a39a83}
+.st b{display:block;font-size:14px;line-height:1.25}
+.st small{display:block;font-size:13px;color:#c9c1ab;line-height:1.3;margin-top:2px}
+.leg{max-width:1240px;margin:10px auto 0;font-size:13px;color:#c9c1ab;display:flex;gap:18px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--goldb);margin-right:6px;vertical-align:-1px}
+.leg i.r{background:var(--goldb)}.leg i.s{border-color:#a39a83;width:9px;height:9px}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+#q{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--gold)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree{margin-top:12px}
+.tree ul{padding-left:14px;border-left:1px solid var(--line);margin-left:13px}
+.tree li>div{display:flex;align-items:center;gap:2px}
+.tg{width:26px;height:30px;flex:none;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:6px;font-size:12px}
+.tg:hover{background:var(--pan)}
+.tg.no{visibility:hidden}
+.tree a{flex:1;display:block;padding:5px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.tree a:hover{background:var(--pan)}
+.tree a.on{background:var(--kis);color:#f6efdc;font-weight:600}
+.tree li.top>div>a{font-weight:800}
+.hide{display:none}
+#navbtn{display:none}
+.res a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.res a span{display:block;font-size:13px;color:var(--mut)}
+.res p{color:var(--mut);font-size:14px}
+.crumb{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.crumb a{color:var(--mut)}
+article h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+article h3{font-size:20px;margin:26px 0 8px;line-height:1.25}
+article p,article li{max-width:70ch}
+article ul,article ol{padding-left:22px}
+article li{margin:4px 0}
+.ar{font-family:"KFGQPC HAFS Uthmanic Script","KFGQPC Uthmanic Script HAFS","KFGQPC Uthmanic Script","UthmanicHafs","UthmanicHafs1 Ver18","UthmanicHafs1 Ver13",Amiri,serif;font-size:31px;line-height:2.15;direction:rtl;text-align:right;margin:10px 0;padding:10px 16px;background:var(--pan);border-radius:10px;max-width:none}
+.ar small{display:block;direction:ltr;text-align:left;font:italic 15px/1.5 "Plus Jakarta Sans",sans-serif;color:var(--mut);margin-top:4px}
+.box{border-radius:12px;padding:14px 16px;margin:16px 0;max-width:76ch}
+.box>b:first-child{display:block;font-size:14px;margin-bottom:4px}
+.box p{margin:6px 0}.box ul{margin:6px 0}
+.k{background:var(--redb);border-left:4px solid var(--red)}.k>b:first-child{color:var(--red)}
+.d{background:var(--dam);border-left:4px solid var(--gold)}.d>b:first-child{color:var(--gold)}
+.n{background:var(--okb);border-left:4px solid var(--ok)}.n>b:first-child{color:var(--ok)}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:22px}
+.kids h4{grid-column:1/-1;margin:8px 0 0;font-size:15px;color:var(--mut);font-weight:600}
+.card{display:block;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--gold);outline:none}
+.card b{display:block;line-height:1.3}
+.card span{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.card em{font-style:normal;font-size:13px;color:var(--gold);font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pn a{text-decoration:none;font-weight:600;padding:8px 0;max-width:48%}
+.pn a span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.big{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--kis);color:#f6efdc!important;text-decoration:none;font-weight:800}
+.tool{background:var(--pan);border-radius:14px;padding:16px;margin:16px 0}
+.tool label{display:block;font-weight:600;margin-bottom:6px}
+.tool select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+#damout{margin-top:14px}
+.doa{border:1.5px solid var(--line);border-radius:14px;padding:6px 16px 14px;margin:16px 0;max-width:80ch}
+.doa h5{font-size:16px;margin:10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.doa .ar{background:none;padding:6px 0;margin:4px 0}
+.doa .lat{font-style:italic;color:var(--ink);margin:4px 0}
+.doa .art{margin:6px 0}
+.doa .src{font-size:13px;color:var(--mut);margin:8px 0 0}
+.cp{font:600 13px "Plus Jakarta Sans",sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.cp:hover{border-color:var(--gold)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--dam);color:var(--gold);margin-bottom:6px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;overflow:visible}#navbtn{display:block;width:100%;min-height:44px;font:600 16px "Plus Jakarta Sans",sans-serif;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);border-radius:10px;margin-bottom:10px;cursor:pointer}aside.shut .nav{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.ar{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Manasik Haji &amp; Umrah</h1>
+<p>Buku panduan bertingkat: pengertian, syarat, rukun, wajib, sunnah, larangan ihram, sampai rincian DAM. Klik menu untuk membuka sub-bab di bawahnya. Rujukan utama: fiqih madzhab Syafi'i.</p>
+<p class="by">Disusun oleh <b>Abu Nu'aim Assuyuti</b></p>
+</div></header>
+<nav class="route" aria-label="Jalur manasik haji">
+<div class="scroll"><div class="track" id="track"></div></div>
+<div class="leg"><span><i class="r"></i>Rukun</span><span><i></i>Wajib</span><span><i class="s"></i>Sunnah</span><span>Klik titik untuk membuka penjelasannya</span></div>
+</nav>
+<main>
+<aside id="aside" class="shut">
+<button id="navbtn" type="button" aria-expanded="false">Daftar isi</button>
+<div class="nav">
+<input id="q" type="search" placeholder="Cari: thawaf, mabit, fidyah…" autocomplete="off" aria-label="Cari materi">
+<div id="res" class="res hide"></div>
+<ul class="tree" id="tree"></ul>
+</div>
+</aside>
+<article id="art" aria-live="polite"></article>
+</main>
+<footer>Kitab elektronik <b>Manasik Haji &amp; Umrah</b> · Penyusun: <b>Abu Nu'aim Assuyuti</b></footer>
+<script>
+{
+const L=(id,t)=>`<a href="#${id}">${t}</a>`;
+const K=t=>`<div class="box k"><b>Konsekuensi</b>${t}</div>`;
+const D=t=>`<div class="box d"><b>DAM / Fidyah</b>${t}</div>`;
+const C=t=>`<div class="box n"><b>Catatan</b>${t}</div>`;
+const A=(a,t)=>`<p class="ar">${a}<small>${t}</small></p>`;
+const Z=(t,a,l,m,s)=>`<div class="doa"><h5>${t}<button class="cp" type="button">Salin</button></h5><p class="ar">${a}</p><p class="lat">${l}</p><p class="art">Artinya: "${m}"</p><p class="src">Sumber: ${s}</p></div>`;
+const T=(h,rows)=>`<div class="tbl"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const DAM1='Dam <b>tartib &amp; taqdir</b>: menyembelih seekor kambing; jika tidak mampu, puasa 10 hari (3 hari saat di tanah suci + 7 hari setelah pulang). '+L('dam-1','Rincian dam ini');
+const DAM2='Fidyah <b>takhyir &amp; taqdir</b> (boleh memilih): menyembelih seekor kambing, <i>atau</i> puasa 3 hari, <i>atau</i> sedekah 3 sha\' (±7,5–8 kg makanan pokok) kepada 6 fakir miskin tanah haram. '+L('dam-2','Rincian fidyah ini');
+
+/* [id, parent, judul, ringkasan kartu, isi] */
+const N=[
+['beranda','', 'Pengertian Haji & Umrah','Bahasa, syara\', dalil, perbedaan',
+`<h3>Haji</h3>
+<p><b>Menurut bahasa</b> (<i>lughatan</i>): <b>al-qashdu</b>, artinya menyengaja atau menuju sesuatu yang diagungkan.</p>
+<p><b>Menurut syara'</b>: menyengaja menuju Baitullah (Ka'bah) untuk melaksanakan ibadah (nusuk) tertentu, pada waktu tertentu, dengan syarat-syarat tertentu.</p>
+${A('وَلِلّٰهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيْلًا','"Mengerjakan haji ke Baitullah adalah kewajiban manusia terhadap Allah, yaitu bagi yang mampu mengadakan perjalanan ke sana." (QS. Ali Imran: 97)')}
+<p>Buka bab ${L('haji','<span class="big">Haji</span>')} untuk menu: 1. Syarat wajib &amp; syarat sah, 2. Rukun, 3. Wajib, 4. Sunnah.</p>
+<h3>Umrah</h3>
+<p><b>Menurut bahasa</b>: <b>az-ziyarah</b>, artinya berkunjung.</p>
+<p><b>Menurut syara'</b>: berkunjung ke Baitullah untuk melaksanakan ihram, thawaf, sa'i dan mencukur rambut dengan niat umrah, yang dapat dikerjakan kapan saja sepanjang tahun.</p>
+${A('وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلّٰهِ','"Dan sempurnakanlah ibadah haji dan umrah karena Allah." (QS. Al-Baqarah: 196)')}
+<p>Buka bab ${L('umrah','<span class="big">Umrah</span>')} untuk menu syarat, rukun, wajib dan sunnahnya.</p>
+<h3>Persamaan dan perbedaan</h3>
+${T(['Aspek','Haji','Umrah'],[
+['Hukum','Fardhu \'ain sekali seumur hidup bagi yang mampu','Wajib sekali seumur hidup (pendapat azhar Syafi\'iyah)'],
+['Waktu','Hanya di bulan haji: Syawal, Dzulqa\'dah, 10 malam awal Dzulhijjah','Sepanjang tahun'],
+['Rukun','6: ihram, wuquf, thawaf, sa\'i, cukur, tertib','5: ihram, thawaf, sa\'i, cukur, tertib'],
+['Wuquf, mabit, jumrah','Ada','Tidak ada'],
+['Wajib','7 perkara','2 perkara: ihram dari miqat dan menjauhi larangan ihram']])}
+<h3>Tiga tingkatan amalan</h3>
+<p>Seluruh buku ini disusun mengikuti tiga tingkatan. Memahami perbedaannya adalah kunci manasik:</p>
+${T(['Tingkat','Jika ditinggalkan','Bisa diganti DAM?'],[
+['<b>Rukun</b>','Haji/umrah tidak sah atau belum selesai','Tidak. Harus dikerjakan'],
+['<b>Wajib</b>','Haji tetap sah, berdosa bila sengaja','Ya, wajib membayar dam'],
+['<b>Sunnah</b>','Tidak berdosa, hanya kehilangan keutamaan','Tidak perlu']])}`],
+
+['haji','', 'Haji','Menu 1–4: syarat, rukun, wajib, sunnah',
+`<p>Haji adalah rukun Islam kelima. Hukumnya <b>fardhu 'ain</b> sekali seumur hidup bagi setiap muslim yang memenuhi syarat wajib. Haji kedua dan seterusnya hukumnya sunnah.</p>
+<p>Menurut madzhab Syafi'i, kewajiban haji bersifat <b>'alat tarakhi</b>: boleh ditunda selama masih mampu dan yakin ada kesempatan, tetapi menyegerakannya lebih utama. Jika seseorang mampu lalu menunda hingga wafat, ia berdosa dan wajib dihajikan (badal) dari harta peninggalannya.</p>
+${A('الْحَجُّ عَرَفَةُ','"Haji itu (inti utamanya) adalah Arafah." (HR. Tirmidzi, Abu Dawud, Nasa\'i)')}
+<p>Pilih menu di bawah ini.</p>`],
+
+['haji-syarat','haji','1. Syarat Wajib & Syarat Sah','Siapa yang wajib, kapan sah',
+`<p>Syarat terbagi dua. <b>Syarat wajib</b> menentukan apakah seseorang terkena kewajiban haji. <b>Syarat sah</b> menentukan apakah haji yang dikerjakan diterima secara hukum.</p>
+${T(['Syarat wajib','Syarat sah'],[['Islam','Islam'],['Baligh','Tamyiz (atau diihramkan wali)'],['Berakal','Dikerjakan pada waktunya (miqat zamani)'],['Merdeka','Dikerjakan di tempatnya'],['Istitha\'ah (mampu)','']])}
+${C('Anak kecil dan orang yang belum mampu tetap <b>sah</b> hajinya bila dikerjakan, namun belum menggugurkan kewajiban haji Islam. Ia wajib haji lagi setelah baligh dan mampu.')}`],
+
+['syarat-wajib','haji-syarat','Syarat Wajib Haji','5 syarat',`<p>Haji baru wajib atas seseorang bila terkumpul lima syarat berikut. Jika salah satu tidak ada, ia tidak berdosa bila tidak berhaji.</p>`],
+['sw-islam','syarat-wajib','Islam','Syarat pertama',`<p>Haji tidak diwajibkan (dalam arti dituntut di dunia) atas orang kafir asli, dan tidak sah bila dikerjakan olehnya. Orang murtad tetap dituntut, dan jika sebelumnya sudah mampu, kewajiban itu tetap tertanggung setelah ia kembali Islam.</p>`],
+['sw-baligh','syarat-wajib','Baligh','Dewasa menurut syara\'',`<p>Tanda baligh: mimpi basah (laki-laki dan perempuan), haid (perempuan), atau genap 15 tahun hijriah.</p><p>Anak yang belum baligh tidak wajib haji. Jika ia berhaji, hajinya sah sebagai haji sunnah dan berpahala, tetapi wajib mengulang haji Islam setelah baligh bila mampu.</p>${C('Jika anak mencapai baligh sebelum wuquf di Arafah dan ia sempat wuquf (atau kembali ke Arafah dalam waktunya), hajinya dihitung sebagai haji Islam.')}`],
+['sw-berakal','syarat-wajib','Berakal','Tidak gila',`<p>Orang gila tidak wajib haji. Walinya boleh mengihramkannya, dan hajinya sah sebagai haji sunnah.</p>`],
+['sw-merdeka','syarat-wajib','Merdeka','Bukan hamba sahaya',`<p>Hamba sahaya tidak wajib haji karena hartanya milik tuannya. Bila ia berhaji, sah, tetapi wajib mengulang setelah merdeka. Syarat ini disebut dalam kitab fiqih klasik; dalam praktik sekarang tidak lagi relevan.</p>`],
+['sw-mampu','syarat-wajib','Istitha\'ah (Mampu)','Bekal, kendaraan, aman, sehat',
+`<p>Mampu terbagi dua: mampu dengan diri sendiri (<i>bi nafsihi</i>) dan mampu dengan perantaraan orang lain (<i>bi ghairihi</i>).</p>
+<h3>Unsur kemampuan</h3>
+<ol><li><b>Bekal</b>: biaya perjalanan pergi-pulang dan selama di tanah suci, setelah dikurangi utang dan nafkah keluarga yang ditinggalkan.</li>
+<li><b>Kendaraan/transportasi</b> yang layak, termasuk kuota dan izin perjalanan (di Indonesia: porsi dan visa haji resmi).</li>
+<li><b>Aman perjalanan</b> bagi jiwa dan harta.</li>
+<li><b>Sehat badan</b> sehingga mampu menempuh perjalanan.</li>
+<li><b>Waktu yang cukup</b> untuk sampai dan mengerjakan manasik.</li></ol>`],
+['mampu-diri','sw-mampu','Mampu dengan diri sendiri','Wajib berangkat sendiri',`<p>Orang yang memiliki bekal, transportasi, aman, dan sehat wajib berhaji sendiri. Ia tidak boleh mewakilkan hajinya kepada orang lain.</p>`],
+['mampu-badal','sw-mampu','Mampu dengan orang lain (badal haji)','Bagi yang tidak bisa berangkat',`<p>Orang yang hartanya cukup tetapi badannya tidak mampu secara permanen (lumpuh, sangat tua, sakit menahun yang tidak diharapkan sembuh), disebut <b>ma'dhub</b>. Ia wajib membiayai orang lain untuk menghajikannya.</p>
+<p>Syarat orang yang membadalkan: sudah berhaji untuk dirinya sendiri terlebih dahulu.</p>
+${C('Orang yang wafat setelah wajib haji tetapi belum berhaji, wajib dibadalkan dari harta peninggalannya sebelum dibagi waris.')}`],
+['mampu-wanita','sw-mampu','Syarat tambahan bagi perempuan','Mahram atau rombongan terpercaya',`<p>Bagi perempuan, disyaratkan ada yang menyertai: suami, mahram, atau (menurut Syafi'iyah) rombongan perempuan yang terpercaya (<i>niswah tsiqat</i>). Perempuan dalam masa iddah wafat atau talak tidak wajib berangkat dalam masa iddahnya.</p>`],
+
+['syarat-sah','haji-syarat','Syarat Sah Haji','4 syarat',`<p>Haji yang dikerjakan tanpa syarat sah tidak dianggap sebagai haji.</p>`],
+['ss-islam','syarat-sah','Islam','Syarat sah pertama',`<p>Ibadah haji tidak sah dari orang yang bukan muslim. Jika seseorang murtad di tengah ihram, ihramnya batal.</p>`],
+['ss-tamyiz','syarat-sah','Tamyiz','Atau diihramkan oleh wali',`<p>Anak yang sudah mumayyiz (dapat membedakan baik dan buruk, umumnya sekitar 7 tahun) boleh berihram sendiri dengan izin walinya. Anak yang belum mumayyiz dan orang gila diihramkan oleh walinya: wali berniat untuk anak, membawanya ke tempat-tempat manasik, dan mengerjakan yang tidak mampu dikerjakan anak (misalnya melontar untuknya).</p>`],
+['ss-waktu','syarat-sah','Dikerjakan pada waktunya','Miqat zamani',`<p>Ihram haji hanya sah di bulan-bulan haji: Syawal, Dzulqa'dah, dan 10 malam pertama Dzulhijjah (hingga terbit fajar 10 Dzulhijjah). Ihram haji di luar waktu itu berubah menjadi umrah. Lihat ${L('miqat-zamani','Miqat zamani')}.</p>${A('اَلْحَجُّ أَشْهُرٌ مَعْلُوْمَاتٌ','"(Musim) haji itu beberapa bulan yang telah dimaklumi." (QS. Al-Baqarah: 197)')}`],
+['ss-tempat','syarat-sah','Dikerjakan di tempatnya','Arafah, Ka\'bah, Shafa-Marwah',`<p>Setiap rukun harus dikerjakan di tempat yang ditentukan: wuquf di Arafah, thawaf di sekeliling Ka'bah di dalam Masjidil Haram, sa'i di antara Shafa dan Marwah. Wuquf di luar batas Arafah (misalnya di Wadi 'Uranah) tidak sah.</p>`],
+
+['haji-rukun','haji','2. Rukun Haji','6 rukun: tidak bisa diganti dam',
+`<p>Rukun haji adalah amalan yang menjadi inti haji. Menurut madzhab Syafi'i ada enam:</p>
+<ol><li>${L('rukun-ihram','Ihram')} (niat)</li><li>${L('rukun-wuquf','Wuquf di Arafah')}</li><li>${L('rukun-thawaf','Thawaf ifadhah')}</li><li>${L('rukun-sai','Sa\'i')}</li><li>${L('rukun-cukur','Mencukur/memotong rambut')}</li><li>${L('rukun-tertib','Tertib')}</li></ol>
+${K('<p>Rukun yang ditinggalkan <b>tidak dapat diganti dengan dam</b>. Haji tidak sah atau belum selesai sampai rukun itu dikerjakan. Khusus wuquf, jika terlewat maka haji tahun itu gagal (<i>fawat</i>).</p>')}`],
+
+['rukun-ihram','haji-rukun','Ihram','Niat masuk ibadah haji',
+`<p><b>Ihram</b> adalah niat masuk ke dalam ibadah haji atau umrah. Dengan ihram, berlakulah larangan-larangan ihram atas dirinya. Ihram bukan sekadar memakai kain putih; intinya adalah <b>niat</b> di dalam hati.</p>
+<p>Ihram haji dilakukan dari ${L('wj-miqat','miqat')} (wajib haji), pada ${L('miqat-zamani','waktunya')}.</p>
+${K('<p>Tanpa niat ihram, tidak ada haji sama sekali. Pelanggaran terhadap '+L('larangan','larangan ihram')+' setelah berniat menimbulkan dam atau fidyah sesuai jenisnya.</p>')}`],
+['ihram-niat','rukun-ihram','Niat Ihram','Lafaz haji, umrah, qiran',
+`<p>Niat cukup di dalam hati, disunnahkan dilafazkan.</p>
+${A('نَوَيْتُ الْحَجَّ وَأَحْرَمْتُ بِهِ لِلّٰهِ تَعَالَى','Nawaitul hajja wa ahramtu bihi lillahi ta\'ala. "Aku berniat haji dan berihram dengannya karena Allah Ta\'ala."')}
+${A('لَبَّيْكَ اللّٰهُمَّ حَجًّا','Labbaikallahumma hajjan. (Diucapkan setelah niat)')}
+<p>Bentuk ihram ada tiga: ${L('ifrad','ifrad')} (niat haji saja), ${L('tamattu','tamattu\'')} (umrah dulu, kemudian haji), dan ${L('qiran','qiran')} (niat haji dan umrah sekaligus). Boleh juga ihram <i>mutlak</i> (berniat ihram tanpa menentukan), lalu ditentukan sebelum mengerjakan amalan.</p>
+${C('Jamaah yang khawatir terhalang sakit boleh menambahkan syarat (<i>isytirath</i>) saat niat: "Jika aku terhalang, tempat tahallulku adalah di mana aku tertahan." Dengan syarat ini ia boleh tahallul tanpa dam bila benar-benar terhalang.')}`],
+['ihram-pakaian','rukun-ihram','Pakaian Ihram','Laki-laki dan perempuan',
+`<p><b>Laki-laki</b>: dua helai kain tidak berjahit (sarung/izar dan selendang/rida'), disunnahkan putih bersih, serta sandal yang tidak menutup mata kaki dan tumit. Kepala tidak boleh ditutup.</p>
+<p><b>Perempuan</b>: pakaian biasa yang menutup aurat seluruh tubuh, kecuali <b>wajah dan kedua telapak tangan</b> yang tidak boleh ditutup.</p>
+${C('Boleh memakai ikat pinggang, jam tangan, kacamata, cincin, dan payung. Lihat '+L('lr-pakaian','larangan pakaian')+' untuk konsekuensinya.')}`],
+['ihram-sunnah','rukun-ihram','Sunnah sebelum ihram','Mandi, wangi, shalat',
+`<ol><li>Memotong kuku, merapikan kumis, mencabut bulu ketiak, mencukur bulu kemaluan.</li><li>Mandi sunnah ihram (juga bagi perempuan haid dan nifas).</li><li>Memakai wewangian di badan (bukan di kain ihram) sebelum niat.</li><li>Memakai kain ihram putih bersih.</li><li>Shalat sunnah ihram dua rakaat (di luar waktu makruh).</li><li>Berniat menghadap kiblat lalu membaca talbiyah.</li></ol>`],
+['ihram-talbiyah','rukun-ihram','Talbiyah','Bacaan dan waktunya',
+`${A('لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيْكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيْكَ لَكَ','"Aku penuhi panggilan-Mu ya Allah, aku penuhi panggilan-Mu. Tiada sekutu bagi-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan milik-Mu. Tiada sekutu bagi-Mu."')}
+<p>Hukumnya sunnah muakkadah. Laki-laki mengeraskan suara, perempuan merendahkan. Dibaca sejak niat ihram dan dihentikan: pada <b>haji</b> saat mulai melontar jumrah aqabah tanggal 10 Dzulhijjah; pada <b>umrah</b> saat memulai thawaf.</p>`],
+
+['rukun-wuquf','haji-rukun','Wuquf di Arafah','Inti haji, 9 Dzulhijjah',
+`<p><b>Wuquf</b> adalah hadir (berada) di padang Arafah, walaupun sesaat, dalam keadaan ihram, pada waktunya. Tidak disyaratkan berdiri, suci, atau terjaga; duduk, berbaring, tidur bahkan sekadar melintas sudah mencukupi, asal tidak hilang akal (gila/pingsan) sepanjang waktu wuquf.</p>
+${K('<p>Siapa yang tidak hadir di Arafah sama sekali pada waktunya, hajinya <b>gagal (fawat)</b>. Lihat '+L('wuquf-fawat','konsekuensi fawat')+'.</p>')}`],
+['wuquf-waktu','rukun-wuquf','Waktu & tempat wuquf','Zawal 9 sampai fajar 10',
+`<p><b>Waktu</b>: sejak tergelincir matahari (waktu dhuhur) tanggal 9 Dzulhijjah sampai terbit fajar tanggal 10 Dzulhijjah.</p>
+<p><b>Tempat</b>: seluruh padang Arafah dalam batas-batasnya. Wadi 'Uranah dan sebagian Masjid Namirah bagian depan tidak termasuk Arafah.</p>
+${C('Yang utama adalah menggabungkan sebagian siang dan sebagian malam (tetap di Arafah sampai matahari terbenam). Menurut pendapat ashah Syafi\'iyah, orang yang meninggalkan Arafah sebelum maghrib dan tidak kembali, disunnahkan (tidak diwajibkan) membayar dam.')}`],
+['wuquf-amalan','rukun-wuquf','Amalan saat wuquf','Khutbah, shalat jamak, doa',
+`<ol><li>Mendengarkan khutbah Arafah.</li><li>Shalat dhuhur dan ashar jamak taqdim dan qashar.</li><li>Memperbanyak dzikir, istighfar, talbiyah, membaca Al-Qur'an dan doa sambil menghadap kiblat.</li></ol>
+${A('لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ','Doa terbaik yang dibaca para nabi pada hari Arafah (HR. Tirmidzi).')}`],
+['wuquf-fawat','rukun-wuquf','Konsekuensi tertinggal wuquf (fawat)','Tahallul dengan umrah, qadha, dam',
+`${K('<ol><li>Haji tahun itu <b>gagal</b>.</li><li>Ia bertahallul dengan amalan umrah: thawaf, sa\'i, dan cukur (tanpa perlu niat umrah baru).</li><li>Wajib <b>mengqadha</b> haji pada tahun berikutnya, baik haji wajib maupun sunnah.</li><li>Wajib membayar dam.</li></ol>')}
+${D('<p>'+DAM1+' Dam ini disembelih pada tahun qadha.</p>')}`],
+
+['rukun-thawaf','haji-rukun','Thawaf Ifadhah','Mengelilingi Ka\'bah 7 kali',
+`<p><b>Thawaf</b> adalah mengelilingi Ka'bah tujuh kali. Yang menjadi rukun haji adalah <b>thawaf ifadhah</b> (disebut juga thawaf ziarah atau thawaf rukun).</p>
+<p><b>Waktunya</b>: mulai lewat tengah malam tanggal 10 Dzulhijjah (setelah wuquf). Yang utama dikerjakan pada hari nahr (10 Dzulhijjah). Tidak ada batas akhir, namun selama belum thawaf ifadhah seseorang belum tahallul tsani.</p>
+${K('<p>Thawaf ifadhah <b>tidak bisa diganti dam</b>. Jika belum dikerjakan, ia tetap terikat larangan jima\' dan nikah walaupun sudah pulang ke tanah air, sampai kembali dan mengerjakannya.</p>')}`],
+['thawaf-syarat','rukun-thawaf','Syarat sah thawaf','8 syarat',
+`<ol><li><b>Suci</b> dari hadats kecil dan besar.</li><li><b>Suci dari najis</b> pada badan, pakaian, dan tempat thawaf.</li><li><b>Menutup aurat</b>.</li><li><b>Dimulai dari Hajar Aswad</b> (sejajar dengannya).</li><li><b>Ka'bah berada di sebelah kiri</b>.</li><li><b>Tujuh putaran</b> secara yakin; bila ragu, ambil bilangan yang lebih sedikit.</li><li><b>Di luar Ka'bah</b>: tidak masuk Hijir Ismail dan tidak di atas syadzarwan.</li><li><b>Di dalam Masjidil Haram</b> (termasuk lantai atas dan perluasannya).</li></ol>
+${K('<p>Jika batal wudhu di tengah thawaf, ia berwudhu lalu melanjutkan dari tempat batalnya (menurut pendapat yang kuat). Putaran yang melewati dalam Hijir Ismail tidak dihitung.</p>')}`],
+['thawaf-sunnah','rukun-thawaf','Sunnah-sunnah thawaf','Idhthiba\', raml, istilam',
+`<ol><li><b>Idhthiba'</b> (laki-laki): membuka bahu kanan, pada thawaf yang diikuti sa'i.</li><li><b>Raml</b> (laki-laki): berjalan cepat dengan langkah pendek pada 3 putaran pertama thawaf yang diikuti sa'i.</li><li><b>Istilam</b>: mengusap/mencium Hajar Aswad, atau berisyarat dengan tangan bila padat, sambil membaca:</li></ol>
+${A('بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَرُ','Bismillahi wallahu akbar')}
+<ol start="4"><li>Mengusap Rukun Yamani bila memungkinkan.</li><li>Berdoa di antara Rukun Yamani dan Hajar Aswad:</li></ol>
+${A('رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa neraka." (QS. Al-Baqarah: 201)')}
+<ol start="6"><li>Berdoa di Multazam setelah thawaf.</li><li>Shalat sunnah thawaf dua rakaat di belakang Maqam Ibrahim (atau di mana saja di masjid).</li><li>Minum air zamzam.</li></ol>`],
+['thawaf-jenis','rukun-thawaf','Macam-macam thawaf','Qudum, ifadhah, wada\', umrah, sunnah',
+T(['Thawaf','Hukum','Keterangan'],[
+['Qudum','Sunnah','Thawaf kedatangan bagi haji ifrad dan qiran'],
+['Ifadhah','<b>Rukun haji</b>','Setelah wuquf, mulai tengah malam 10 Dzulhijjah'],
+['Umrah','<b>Rukun umrah</b>','Bagian dari ibadah umrah'],
+['Wada\'',L('wj-wada','<b>Wajib</b>'),'Thawaf perpisahan sebelum meninggalkan Makkah'],
+['Sunnah','Sunnah','Kapan saja, sebagai pengganti tahiyatul masjid']]) ],
+['thawaf-haid','rukun-thawaf','Perempuan haid & thawaf','Menunggu suci',
+`<p>Perempuan haid atau nifas boleh mengerjakan semua amalan haji kecuali thawaf. Ia menunggu suci kemudian mandi dan thawaf ifadhah. Thawaf wada' gugur baginya tanpa dam.</p>
+${C('Bila jadwal kepulangan rombongan tidak memungkinkan menunggu suci, persoalan ini memiliki beberapa pendapat ulama. Rincian solusinya ada di bab '+L('tj-haid','Tanya-Jawab: jamaah perempuan haid')+'.')}`],
+
+['rukun-sai','haji-rukun','Sa\'i','Shafa–Marwah 7 kali',
+`<p><b>Sa'i</b> adalah berjalan antara bukit Shafa dan Marwah sebanyak tujuh kali: Shafa ke Marwah dihitung satu, Marwah ke Shafa dihitung dua, dan berakhir di Marwah.</p>
+${A('إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللّٰهِ','"Sesungguhnya Shafa dan Marwah adalah sebagian dari syi\'ar Allah." (QS. Al-Baqarah: 158)')}
+${K('<p>Sa\'i adalah rukun dan tidak dapat diganti dam. Jika sa\'i haji belum dikerjakan, ia belum tahallul tsani.</p>')}
+${C('Bagi haji ifrad dan qiran yang sudah sa\'i setelah thawaf qudum, sa\'i itu sudah mencukupi dan tidak diulang setelah thawaf ifadhah. Bagi haji tamattu\', sa\'i haji dikerjakan setelah thawaf ifadhah.')}`],
+['sai-syarat','rukun-sai','Syarat sah sa\'i','4 syarat',
+`<ol><li>Dikerjakan <b>setelah thawaf yang sah</b> (qudum atau ifadhah, atau thawaf umrah).</li><li><b>Dimulai dari Shafa</b> dan diakhiri di Marwah.</li><li><b>Tujuh kali</b> secara yakin.</li><li>Di <b>jalur mas'a</b> (tempat sa'i), termasuk lantai atasnya.</li></ol>
+${C('Suci dari hadats tidak disyaratkan untuk sa\'i, hanya disunnahkan. Perempuan yang datang haid setelah thawaf tetap boleh sa\'i.')}`],
+['sai-sunnah','rukun-sai','Sunnah-sunnah sa\'i','Doa, lari kecil',
+`<ol><li>Suci dari hadats dan najis.</li><li>Naik ke bukit Shafa dan Marwah, menghadap Ka'bah, bertakbir dan berdoa.</li>${A('أَبْدَأُ بِمَا بَدَأَ اللّٰهُ بِهِ','"Aku mulai dengan apa yang Allah memulainya." (dibaca saat pertama naik ke Shafa)')}<li>Berlari kecil (laki-laki) di antara dua pilar/lampu hijau.</li><li>Berkesinambungan antarputaran dan memperbanyak dzikir.</li></ol>`],
+
+['rukun-cukur','haji-rukun','Mencukur Rambut (Halq/Taqshir)','Minimal 3 helai',
+`<p><b>Halq</b> berarti mencukur habis, <b>taqshir</b> berarti memendekkan. Dalam madzhab Syafi'i, mencukur termasuk rukun haji dan umrah.</p>
+${K('<p>Tidak dapat diganti dam. Selama belum mencukur, seseorang belum bisa tahallul sempurna.</p>')}`],
+['cukur-kadar','rukun-cukur','Kadar & waktu cukur','Laki-laki dan perempuan',
+`<ul><li><b>Kadar minimal</b>: tiga helai rambut kepala.</li><li><b>Laki-laki</b>: afdhal mencukur gundul; boleh memendekkan.</li><li><b>Perempuan</b>: memotong ujung rambut kira-kira seruas jari; tidak dianjurkan mencukur gundul.</li><li><b>Orang botak</b>: disunnahkan menjalankan pisau cukur di kepalanya.</li><li><b>Waktu</b> pada haji: mulai lewat tengah malam 10 Dzulhijjah. Utamanya setelah melontar jumrah aqabah.</li></ul>`],
+['tahallul','rukun-cukur','Tahallul awal & tsani','Kapan larangan ihram berakhir',
+`<p>Tahallul berarti keluar dari keadaan ihram. Pada haji ada tiga amalan penentu: (1) melontar jumrah aqabah, (2) mencukur, (3) thawaf ifadhah beserta sa'i (bila belum sa'i).</p>
+${T(['Tahallul','Syarat','Yang menjadi halal'],[
+['<b>Awal</b>','Mengerjakan 2 dari 3 amalan','Semua larangan ihram, kecuali jima\', mubasyarah, dan akad nikah'],
+['<b>Tsani</b>','Mengerjakan ketiga amalan','Seluruh larangan ihram termasuk jima\' dan nikah']])}
+<p>Pada umrah hanya ada satu tahallul, yaitu setelah mencukur. Pertanyaan seputar tahallul dibahas di bab ${L('tanya','Tanya-Jawab Manasik')}.</p>`],
+
+['rukun-tertib','haji-rukun','Tertib','Urutan rukun',
+`<p>Tertib adalah mengerjakan rukun sesuai urutannya: ihram didahulukan dari semua rukun; wuquf didahulukan dari thawaf ifadhah dan cukur; thawaf didahulukan dari sa'i (atau sa'i setelah thawaf qudum).</p>
+${C('Antara thawaf ifadhah dan cukur tidak disyaratkan tertib. Boleh mendahulukan salah satunya.')}
+${K('<p>Rukun yang dikerjakan tidak sesuai urutan tidak sah dan harus diulang dengan urutan yang benar.</p>')}`],
+
+['haji-wajib','haji','3. Wajib Haji','7 wajib: jika ditinggal, bayar dam',
+`<p>Wajib haji adalah amalan yang harus dikerjakan, namun bila ditinggalkan haji tetap sah dan diganti dengan <b>dam</b>. Meninggalkannya dengan sengaja tanpa uzur hukumnya berdosa.</p>
+<ol><li>${L('wj-miqat','Ihram dari miqat')}</li><li>${L('wj-muzdalifah','Mabit di Muzdalifah')}</li><li>${L('wj-aqabah','Melontar jumrah aqabah 10 Dzulhijjah')}</li><li>${L('wj-tasyriq','Melontar tiga jumrah hari tasyriq')}</li><li>${L('wj-mina','Mabit di Mina malam tasyriq')}</li><li>${L('wj-wada','Thawaf wada\'')}</li><li>${L('wj-larangan','Menjauhi larangan ihram')}</li></ol>
+${D('<p>Untuk nomor 1–6: '+DAM1+'</p><p>Untuk nomor 7: dam atau fidyah sesuai jenis pelanggaran. Lihat '+L('larangan','Larangan ihram')+'.</p>')}`],
+['wj-miqat','haji-wajib','Ihram dari Miqat','Tidak melewati miqat tanpa ihram',
+`<p>Setiap orang yang hendak haji atau umrah wajib berihram sebelum atau saat melewati miqat makani. Lihat ${L('miqat-makani','daftar miqat')}.</p>
+${K('<ul><li>Jika melewati miqat tanpa ihram, ia <b>wajib kembali</b> ke miqat untuk berihram.</li><li>Jika kembali sebelum mengerjakan amalan apa pun, dam gugur.</li><li>Jika tidak kembali, atau kembali setelah memulai amalan (misalnya thawaf qudum), wajib dam.</li></ul>')}
+${D('<p>'+DAM1+'</p>')}
+${C('Jamaah haji Indonesia gelombang pertama ke Madinah dahulu dan berihram di Dzul Hulaifah (Bir Ali). Gelombang kedua yang langsung ke Jeddah berihram di atas pesawat saat sejajar Yalamlam/Qarnul Manazil, atau di Bandara Jeddah sesuai Fatwa MUI. Ikuti ketentuan pembimbing rombongan.')}`],
+['wj-muzdalifah','haji-wajib','Mabit di Muzdalifah','Malam 10 Dzulhijjah',
+`<p>Setelah wuquf, jamaah bergerak ke Muzdalifah. <b>Mabit</b> (bermalam) di Muzdalifah dianggap cukup dengan hadir sesaat pada <b>paruh kedua malam</b> 10 Dzulhijjah (setelah tengah malam).</p>
+<p>Amalan di sana: shalat maghrib dan isya jamak takhir, mengambil kerikil, berdzikir, dan menuju Masy'aril Haram setelah subuh.</p>
+${K('<p>Meninggalkan mabit Muzdalifah tanpa uzur: haji sah, berdosa, wajib dam. Orang yang beruzur (sakit, merawat orang sakit, petugas, perempuan yang khawatir haid, terlambat karena sibuk wuquf) gugur kewajibannya tanpa dam.</p>')}
+${D('<p>'+DAM1+'</p>')}`],
+['wj-aqabah','haji-wajib','Melontar Jumrah Aqabah','10 Dzulhijjah, 7 kerikil',
+`<p>Pada hari nahr (10 Dzulhijjah) hanya jumrah aqabah yang dilontar, dengan 7 kerikil satu per satu sambil bertakbir. Talbiyah dihentikan saat lontaran pertama.</p>
+<p><b>Waktu</b>: mulai lewat tengah malam 10 Dzulhijjah; afdhal setelah matahari naik (waktu dhuha). Masih sah sebagai <i>ada'</i> sampai akhir hari tasyriq.</p>
+<p><b>Syarat lontaran</b>: dengan batu (kerikil), dilempar (bukan diletakkan), satu per satu, masuk ke dalam lubang/kolam jumrah, dengan yakin.</p>
+${K('<p>Lihat hitungan pada '+L('wj-tasyriq','jumrah hari tasyriq')+'. Orang sakit/uzur boleh mewakilkan lontarannya kepada orang yang sudah melontar untuk dirinya.</p>')}
+${D('<p>Meninggalkan 1 kerikil: 1 mud. 2 kerikil: 2 mud. 3 kerikil atau lebih: '+DAM1+'</p>')}`],
+['wj-tasyriq','haji-wajib','Melontar Jumrah Hari Tasyriq','11, 12, (13) Dzulhijjah',
+`<p>Setiap hari tasyriq dilontar tiga jumrah secara berurutan: <b>Ula → Wustha → Aqabah</b>, masing-masing 7 kerikil. Jumlah: 21 kerikil per hari.</p>
+<p><b>Waktu</b>: setelah tergelincir matahari (dhuhur) sampai terbit fajar hari berikutnya. Lontaran yang tertinggal boleh dikerjakan pada hari tasyriq berikutnya (masih dihitung <i>ada'</i>), dengan mendahulukan lontaran hari yang tertinggal. Batas akhirnya terbenam matahari 13 Dzulhijjah.</p>
+${T(['Pilihan','Lontaran','Total kerikil'],[['Nafar awal','10, 11, 12 Dzulhijjah; keluar Mina sebelum maghrib tgl 12','49'],['Nafar tsani','10, 11, 12, 13 Dzulhijjah','70']])}
+${K('<p>Jika sampai terbenam matahari 13 Dzulhijjah lontaran belum dikerjakan, kewajiban itu terlewat dan diganti dam. Lontaran yang tidak berurutan (misalnya Aqabah sebelum Ula) tidak sah dan harus diulang.</p>')}
+${D('<p>Meninggalkan 1 kerikil: 1 mud. 2 kerikil: 2 mud. 3 kerikil atau lebih: '+DAM1+' Meninggalkan seluruh lontaran hari tasyriq cukup satu dam (pendapat mu\'tamad).</p>')}`],
+['wj-mina','haji-wajib','Mabit di Mina','Malam 11, 12, (13)',
+`<p>Mabit di Mina pada malam-malam hari tasyriq. Ukurannya adalah berada di Mina <b>lebih dari separuh malam</b> (mu'zham al-lail).</p>
+${C('Jamaah nafar awal mabit dua malam (11 dan 12). Bila masih di Mina saat matahari terbenam tanggal 12, ia wajib mabit malam 13 dan melontar pada tanggal 13.')}
+${K('<p>Orang yang beruzur (sakit, merawat orang sakit, petugas, penggembala, penyedia air minum jamaah) gugur kewajibannya tanpa dam.</p>')}
+${D('<p>Meninggalkan 1 malam: 1 mud. 2 malam: 2 mud. Seluruh malam: '+DAM1+'</p>')}`],
+['wj-wada','haji-wajib','Thawaf Wada\'','Perpisahan sebelum keluar Makkah',
+`<p>Thawaf wada' adalah thawaf perpisahan yang wajib bagi setiap orang yang hendak meninggalkan Makkah (bukan penduduk Makkah). Dikerjakan sebagai amalan terakhir; setelahnya tidak berlama-lama kecuali untuk keperluan perjalanan.</p>
+${K('<ul><li>Gugur tanpa dam bagi perempuan haid dan nifas.</li><li>Jika ditinggalkan lalu ia kembali sebelum mencapai jarak qashar (±82 km) dan mengerjakannya, dam gugur.</li><li>Jika tidak kembali atau sudah melewati jarak qashar, wajib dam.</li></ul>')}
+${D('<p>'+DAM1+'</p>')}`],
+['wj-larangan','haji-wajib','Menjauhi Larangan Ihram','Dam sesuai jenis pelanggaran',
+`<p>Selama berihram, seseorang wajib menjauhi larangan-larangan ihram. Setiap pelanggaran memiliki konsekuensi tersendiri, ada yang dam, fidyah pilihan, hingga membatalkan haji.</p><p>Lihat rinciannya di ${L('larangan','<span class="big">Larangan Ihram</span>')}.</p>`],
+
+['haji-sunnah','haji','4. Sunnah Haji','Ditinggal tidak berdosa, tanpa dam',
+`<p>Sunnah haji adalah amalan yang dianjurkan untuk menyempurnakan haji. Jika ditinggalkan, haji tetap sah, tidak berdosa, dan tidak wajib dam, tetapi kehilangan keutamaan.</p>${C('Sunnah dikelompokkan menurut urutan perjalanan haji agar mudah diikuti.')}`],
+['sn-ihram','haji-sunnah','Sunnah saat ihram','Persiapan dan talbiyah',`<p>Lihat ${L('ihram-sunnah','Sunnah sebelum ihram')} dan ${L('ihram-talbiyah','Talbiyah')}. Ditambah: memperbanyak talbiyah setiap berpindah keadaan (naik-turun, bertemu rombongan, selesai shalat).</p>`],
+['sn-makkah','haji-sunnah','Sunnah saat tiba di Makkah','Thawaf qudum, mandi',
+`<ol><li>Mandi sebelum masuk Makkah.</li><li>Masuk Masjidil Haram dari Bab as-Salam, berdoa ketika melihat Ka'bah.</li><li>Thawaf qudum (bagi haji ifrad dan qiran).</li><li>Sa'i setelah thawaf qudum (bagi ifrad dan qiran) sehingga tidak perlu sa'i lagi setelah ifadhah.</li></ol>`],
+['sn-tarwiyah','haji-sunnah','Sunnah hari tarwiyah','8 Dzulhijjah di Mina',
+`<ol><li>Bagi yang sudah tahallul (tamattu') dan penduduk Makkah: berihram haji pada tanggal 8 Dzulhijjah dari tempat tinggalnya.</li><li>Berangkat ke Mina, shalat dhuhur, ashar, maghrib, isya, dan subuh di Mina.</li><li>Mabit malam 9 Dzulhijjah di Mina.</li></ol>${C('Jamaah haji Indonesia umumnya langsung diberangkatkan ke Arafah pada 8 Dzulhijjah karena pertimbangan teknis. Haji tetap sah karena ini sunnah.')}`],
+['sn-arafah','haji-sunnah','Sunnah di Arafah','Namirah, jamak, doa',
+`<ol><li>Berangkat dari Mina ke Arafah setelah matahari terbit 9 Dzulhijjah.</li><li>Singgah di Namirah sampai zawal (jika memungkinkan).</li><li>Mandi untuk wuquf.</li><li>Mendengar khutbah, shalat dhuhur-ashar jamak taqdim qashar.</li><li>Wuquf menghadap kiblat, memperbanyak doa, dzikir, talbiyah.</li><li>Menggabungkan siang dan malam di Arafah.</li><li>Tidak berpuasa bagi jamaah haji.</li></ol>`],
+['sn-muzdalifah','haji-sunnah','Sunnah di Muzdalifah','Kerikil, Masy\'aril Haram',
+`<ol><li>Shalat maghrib dan isya jamak takhir di Muzdalifah.</li><li>Mengambil kerikil (7 untuk aqabah, atau 70 untuk seluruh lontaran), ukuran kira-kira sebesar biji kacang.</li><li>Bermalam sampai subuh dan shalat subuh di awal waktu.</li><li>Wuquf di Masy'aril Haram sambil berdoa sampai langit terang.</li><li>Mempercepat langkah ketika melewati Wadi Muhassir.</li></ol>`],
+['sn-mina','haji-sunnah','Sunnah di Mina & sesudahnya','Takbir, doa, urutan amalan 10 Dzh',
+`<ol><li>Pada 10 Dzulhijjah, mengerjakan urutan: melontar aqabah → menyembelih hadyu/dam → mencukur → thawaf ifadhah.</li><li>Bertakbir pada setiap lontaran.</li><li>Berhenti, menghadap kiblat, dan berdoa panjang setelah melontar jumrah Ula dan Wustha (tidak setelah Aqabah).</li><li>Menyembelih hewan kurban/hadyu sunnah.</li><li>Memilih nafar tsani (lebih utama).</li><li>Minum zamzam dan memperbanyak thawaf sunnah selama di Makkah.</li></ol>`],
+
+['umrah','', 'Umrah','Syarat, rukun, wajib, sunnah',
+`<p><b>Bahasa</b>: berkunjung (<i>az-ziyarah</i>). <b>Syara'</b>: berkunjung ke Baitullah untuk melaksanakan ihram, thawaf, sa'i, dan cukur dengan niat umrah.</p>
+<p><b>Hukum</b>: menurut pendapat azhar madzhab Syafi'i, umrah wajib sekali seumur hidup bagi yang mampu, sama seperti haji. <b>Waktu</b>: sepanjang tahun, kecuali bagi orang yang sedang melaksanakan haji sampai selesai amalan hari tasyriq.</p>`],
+['umrah-syarat','umrah','Syarat Umrah','Sama dengan haji',`<p>Syarat wajib umrah sama dengan ${L('syarat-wajib','syarat wajib haji')}: Islam, baligh, berakal, merdeka, mampu. Syarat sahnya: Islam dan tamyiz (atau diihramkan wali). Perbedaannya, umrah tidak terikat bulan tertentu.</p>`],
+['umrah-rukun','umrah','Rukun Umrah','5 rukun',`<ol><li>Ihram</li><li>Thawaf</li><li>Sa'i</li><li>Mencukur/memotong rambut</li><li>Tertib</li></ol>${K('<p>Sama seperti haji: rukun tidak bisa diganti dam. Umrah belum selesai sebelum kelimanya dikerjakan.</p>')}`],
+['ur-ihram','umrah-rukun','Ihram umrah','Niat dan lafaznya',`${A('نَوَيْتُ الْعُمْرَةَ وَأَحْرَمْتُ بِهَا لِلّٰهِ تَعَالَى','Nawaitul \'umrata wa ahramtu biha lillahi ta\'ala. "Aku berniat umrah dan berihram dengannya karena Allah Ta\'ala."')}${A('لَبَّيْكَ اللّٰهُمَّ عُمْرَةً','Labbaikallahumma \'umratan')}<p>Ketentuan pakaian, sunnah, dan larangannya sama dengan ${L('rukun-ihram','ihram haji')}.</p>`],
+['ur-thawaf','umrah-rukun','Thawaf umrah','7 putaran',`<p>Syarat dan sunnahnya sama dengan ${L('thawaf-syarat','syarat thawaf')} dan ${L('thawaf-sunnah','sunnah thawaf')}. Thawaf umrah diikuti sa'i sehingga disunnahkan idhthiba' dan raml bagi laki-laki. Talbiyah dihentikan saat memulai thawaf.</p>`],
+['ur-sai','umrah-rukun','Sa\'i umrah','Shafa–Marwah',`<p>Dikerjakan setelah thawaf umrah, dengan ketentuan yang sama seperti ${L('sai-syarat','syarat sa\'i')}.</p>`],
+['ur-cukur','umrah-rukun','Cukur umrah','Tahallul',`<p>Minimal 3 helai rambut, setelah sa'i. Dengan mencukur, seluruh larangan ihram umrah menjadi halal (tahallul). Lihat ${L('cukur-kadar','kadar cukur')}.</p>${C('Bagi haji tamattu\' yang dekat dengan hari haji, laki-laki dianjurkan memendekkan saja pada umrah, agar masih ada rambut untuk dicukur gundul pada hari nahr.')}`],
+['ur-tertib','umrah-rukun','Tertib umrah','Urutan',`<p>Ihram → thawaf → sa'i → cukur, tidak boleh dibalik. Cukur sebelum sa'i berarti melanggar larangan ihram (mencukur rambut) dan wajib fidyah.</p>`],
+['umrah-wajib','umrah','Wajib Umrah','2 wajib',`<ol><li>Ihram dari miqat. Bagi yang sudah di Makkah (termasuk penduduk Makkah), miqatnya adalah tanah halal di luar tanah haram, misalnya Tan'im, Ji'ranah, atau Hudaibiyah.</li><li>Menjauhi larangan ihram.</li></ol>${K('<p>Melewati miqat tanpa ihram umrah dan tidak kembali: wajib dam. Orang di Makkah yang berihram umrah dari dalam tanah haram, umrahnya sah bila ia keluar ke tanah halal sebelum thawaf; jika tidak, tetap sah tetapi wajib dam.</p>')}${D('<p>'+DAM1+'</p>')}`],
+['umrah-sunnah','umrah','Sunnah Umrah','Sama dengan sunnah haji terkait',`<p>Mandi, wewangian sebelum ihram, shalat sunnah ihram, talbiyah, idhthiba' dan raml, istilam, doa di Multazam, shalat dua rakaat thawaf, minum zamzam, doa di Shafa dan Marwah, berlari kecil di antara pilar hijau.</p>`],
+
+['jenis-haji','', 'Jenis Haji: Ifrad, Tamattu\', Qiran','3 cara pelaksanaan',
+`${T(['Jenis','Cara','Dam'],[['Ifrad','Haji dulu, umrah sesudahnya','Tidak'],['Tamattu\'','Umrah dulu di bulan haji, tahallul, lalu ihram haji','Ya'],['Qiran','Ihram haji dan umrah sekaligus','Ya']])}${C('Menurut madzhab Syafi\'i, yang paling utama adalah ifrad (dengan umrah di tahun yang sama), kemudian tamattu\', kemudian qiran. Jamaah Indonesia umumnya mengambil tamattu\'.')}`],
+['ifrad','jenis-haji','Haji Ifrad','Haji dahulu',`<p>Berihram untuk haji saja dari miqat, tetap berihram sampai selesai haji. Setelah haji, berihram umrah dari tanah halal (misalnya Tan'im). Tidak ada dam.</p><p>Urutan langkah lengkap: ${L('alur-ifrad','Manasik Haji Ifrad')}.</p>`],
+['tamattu','jenis-haji','Haji Tamattu\'','Umrah dahulu',`<p>Berihram umrah di bulan haji dari miqat, menyelesaikan umrah dan tahallul, lalu berihram haji dari Makkah (umumnya 8 Dzulhijjah). Urutan langkah lengkap: ${L('alur-haji','Manasik Haji Tamattu\'')}.</p>${A('فَمَنْ تَمَتَّعَ بِالْعُمْرَةِ إِلَى الْحَجِّ فَمَا اسْتَيْسَرَ مِنَ الْهَدْيِ','"Barangsiapa mengerjakan umrah sebelum haji (tamattu\'), wajib menyembelih hadyu yang mudah didapat." (QS. Al-Baqarah: 196)')}<h3>Syarat wajibnya dam tamattu'</h3><ol><li>Umrah dikerjakan di bulan-bulan haji.</li><li>Haji dikerjakan pada tahun yang sama.</li><li>Bukan penduduk sekitar Masjidil Haram (jaraknya kurang dari jarak qashar).</li><li>Tidak kembali ke miqat untuk ihram haji.</li></ol>${D('<p>'+DAM1+'</p><p>Puasa 3 hari dikerjakan setelah ihram haji dan sebelum hari nahr (utamanya sebelum 9 Dzulhijjah). Yang 7 hari dikerjakan setelah pulang ke tanah air.</p>')}`],
+['qiran','jenis-haji','Haji Qiran','Haji dan umrah sekaligus',`<p>Berniat haji dan umrah sekaligus dari miqat, atau berniat umrah lalu memasukkan haji sebelum memulai thawaf umrah. Amalannya sama dengan haji ifrad; amalan umrah masuk ke dalam amalan haji.</p><p>Urutan langkah lengkap: ${L('alur-qiran','Manasik Haji Qiran')}.</p>${D('<p>Wajib dam sama dengan tamattu\'. '+DAM1+'</p>')}`],
+
+['miqat','', 'Miqat','Batas waktu dan tempat ihram',`<p><b>Miqat</b> berarti batas. Ada dua macam: <b>miqat zamani</b> (batas waktu) dan <b>miqat makani</b> (batas tempat).</p>`],
+['miqat-zamani','miqat','Miqat Zamani','Batas waktu',`${T(['Ibadah','Waktu ihram'],[['Haji','1 Syawal sampai terbit fajar 10 Dzulhijjah'],['Umrah','Sepanjang tahun']])}<p>Ihram haji sebelum 1 Syawal tidak sah sebagai haji, melainkan menjadi umrah.</p>`],
+['miqat-makani','miqat','Miqat Makani','Batas tempat',`${T(['Miqat','Bagi yang datang dari','Jarak ke Makkah'],[['Dzul Hulaifah (Bir Ali)','Madinah','±450 km'],['Juhfah (kini Rabigh)','Syam, Mesir, Maroko','±187 km'],['Qarnul Manazil (As-Sail)','Najd, Thaif','±94 km'],['Yalamlam (As-Sa\'diyah)','Yaman, India, Indonesia (jalur selatan)','±54 km'],['Dzatu \'Irq','Irak','±94 km']])}<p>Orang yang tinggal di antara miqat dan Makkah berihram dari tempat tinggalnya. Penduduk Makkah berihram haji dari Makkah, dan umrah dari tanah halal.</p>`],
+
+['larangan','', 'Larangan Ihram & Konsekuensinya','Fidyah untuk setiap pelanggaran',
+`<p>Larangan ihram berlaku sejak niat ihram sampai tahallul. Semuanya dikelompokkan menurut jenis dendanya:</p>
+${T(['Pelanggaran','Konsekuensi'],[
+[L('lr-pakaian','Pakaian berjahit')+', '+L('lr-kepala','tutup kepala')+', '+L('lr-wanita','tutup wajah/sarung tangan'),'Fidyah takhyir'],
+[L('lr-wangi','Wewangian')+', '+L('lr-minyak','minyak rambut'),'Fidyah takhyir'],
+[L('lr-rambut','Rambut')+', '+L('lr-kuku','kuku'),'Fidyah takhyir (1 helai = 1 mud)'],
+[L('lr-mubasyarah','Bercumbu dengan syahwat'),'Fidyah takhyir'],
+[L('lr-buruan','Berburu')+', '+L('lr-pohon','memotong pohon tanah haram'),'Dam takhyir & ta\'dil'],
+[L('lr-jima','Jima\'')+' sebelum tahallul awal','Haji batal + unta (tartib & ta\'dil)'],
+[L('lr-nikah','Akad nikah'),'Tidak sah, tanpa dam']])}
+${A('فَلَا رَفَثَ وَلَا فُسُوْقَ وَلَا جِدَالَ فِي الْحَجِّ','"Maka tidak boleh berkata kotor, berbuat fasik, dan berbantah-bantahan di dalam masa haji." (QS. Al-Baqarah: 197)')}`],
+['lr-pakaian','larangan','Memakai pakaian berjahit (laki-laki)','Baju, celana, sepatu tertutup',`<p>Laki-laki dilarang memakai pakaian yang dijahit atau dibentuk mengikuti tubuh atau anggota tubuh (baju, celana, kaus kaki, sarung tangan, sepatu yang menutup mata kaki).</p>${D('<p>'+DAM2+'</p>')}`],
+['lr-kepala','larangan','Menutup kepala (laki-laki)','Peci, sorban, topi',`<p>Laki-laki dilarang menutup sebagian atau seluruh kepala dengan sesuatu yang dianggap penutup (peci, sorban, topi). Berteduh di bawah payung atau tenda tidak termasuk.</p>${D('<p>'+DAM2+'</p>')}`],
+['lr-wanita','larangan','Menutup wajah & sarung tangan (perempuan)','Niqab, cadar, sarung tangan',`<p>Perempuan dilarang menutup wajah (niqab/cadar) dan memakai sarung tangan. Boleh menjulurkan kain dari atas kepala yang tidak menempel di wajah bila ada laki-laki asing.</p>${D('<p>'+DAM2+'</p>')}`],
+['lr-wangi','larangan','Memakai wewangian','Badan, pakaian, makanan',`<p>Dilarang memakai wewangian pada badan, pakaian, atau makanan setelah niat ihram, termasuk sabun dan tisu basah yang wangi. Wewangian yang dipakai di badan sebelum niat tidak mengapa walaupun baunya masih ada.</p>${D('<p>'+DAM2+'</p>')}`],
+['lr-minyak','larangan','Meminyaki rambut kepala & jenggot','Minyak rambut',`<p>Dilarang meminyaki rambut kepala dan jenggot, walaupun minyak tidak wangi. Meminyaki anggota badan lain dengan minyak tidak wangi diperbolehkan.</p>${D('<p>'+DAM2+'</p>')}`],
+['lr-rambut','larangan','Mencukur/mencabut rambut','Seluruh tubuh',`<p>Dilarang menghilangkan rambut atau bulu dari bagian tubuh mana pun, dengan cara apa pun, sebelum waktu cukur.</p>${D('<ul><li>1 helai: 1 mud makanan pokok.</li><li>2 helai: 2 mud.</li><li>3 helai atau lebih (dalam satu tempat dan waktu): '+DAM2+'</li></ul>')}${C('Rambut yang rontok sendiri tanpa sengaja tidak terkena fidyah.')}`],
+['lr-kuku','larangan','Memotong kuku','Tangan dan kaki',`<p>Dilarang memotong kuku tangan maupun kaki. Kuku yang pecah dan menyakitkan boleh dipotong bagian yang pecah saja tanpa fidyah.</p>${D('<ul><li>1 kuku: 1 mud.</li><li>2 kuku: 2 mud.</li><li>3 kuku atau lebih: '+DAM2+'</li></ul>')}`],
+['lr-mubasyarah','larangan','Bercumbu dengan syahwat','Mubasyarah',`<p>Dilarang bersentuhan, mencium, atau bercumbu dengan syahwat, baik sebelum maupun sesudah tahallul awal.</p>${D('<p>'+DAM2+' Hajinya tidak batal walaupun keluar mani.</p>')}`],
+['lr-buruan','larangan','Berburu binatang darat','Membunuh atau menganiaya',`<p>Dilarang berburu, membunuh, atau mengganggu binatang darat yang liar dan halal dimakan, termasuk menunjukkan atau membantu perburuan.</p>${A('لَا تَقْتُلُوا الصَّيْدَ وَأَنْتُمْ حُرُمٌ','"Janganlah kamu membunuh binatang buruan ketika kamu sedang ihram." (QS. Al-Maidah: 95)')}${D('<p>Dam <b>takhyir &amp; ta\'dil</b>, pilih salah satu:</p><ol><li>Menyembelih hewan yang sepadan (<i>mitsl</i>), misalnya: rusa/kijang → kambing; keledai liar/sapi liar → sapi; burung unta → unta; burung merpati → kambing.</li><li>Menilai harga hewan sepadan itu, lalu membeli makanan seharga itu dan disedekahkan kepada fakir miskin tanah haram.</li><li>Berpuasa 1 hari untuk setiap 1 mud dari nilai makanan tersebut.</li></ol><p>Binatang yang tidak punya padanan: bayar nilainya (makanan) atau puasa per mud. '+L('dam-4','Rincian dam ini')+'</p>')}${C('Binatang laut dan hewan berbahaya (ular, kalajengking, tikus, anjing galak, burung gagak) boleh dibunuh.')}`],
+['lr-pohon','larangan','Memotong pohon tanah haram','Juga berlaku bagi yang tidak ihram',`<p>Dilarang memotong atau mencabut pepohonan dan tumbuhan yang tumbuh sendiri di tanah haram, kecuali idzkhir dan tanaman budidaya. Larangan ini berlaku bagi semua orang, berihram atau tidak.</p>${D('<ul><li>Pohon besar: seekor sapi.</li><li>Pohon kecil: seekor kambing.</li><li>Sangat kecil/rumput: nilai harganya.</li></ul><p>Termasuk dam takhyir &amp; ta\'dil: boleh diganti makanan senilai hewan itu atau puasa per mud.</p>')}`],
+['lr-nikah','larangan','Akad nikah','Menikah, menikahkan, dinikahkan',`<p>Dilarang melangsungkan akad nikah: menikah, menjadi wali yang menikahkan, atau menjadi wakil dalam akad.</p>${K('<p>Akad nikahnya <b>tidak sah</b> dan harus diulang setelah tahallul. Tidak ada dam. Rujuk (kembali kepada istri yang ditalak raj\'i) tetap sah.</p>')}`],
+['lr-jima','larangan','Jima\' (bersetubuh)','Pelanggaran paling berat',`${K('<p><b>Sebelum tahallul awal</b>:</p><ol><li>Haji <b>batal (fasad)</b>.</li><li>Tetap wajib meneruskan seluruh amalan haji sampai selesai.</li><li>Wajib mengqadha haji secepatnya (tahun berikutnya).</li><li>Wajib dam berat (lihat di bawah).</li></ol><p><b>Setelah tahallul awal, sebelum tahallul tsani</b>: haji tidak batal, tetapi berdosa dan wajib dam seekor kambing.</p><p><b>Pada umrah</b> sebelum selesai (sebelum cukur): umrah batal, wajib meneruskan, qadha, dan dam unta.</p>')}${D('<p>Dam <b>tartib &amp; ta\'dil</b> (berurutan):</p><ol><li>Seekor unta (badanah).</li><li>Jika tidak ada: seekor sapi.</li><li>Jika tidak ada: 7 ekor kambing.</li><li>Jika tidak mampu: menilai harga unta, lalu bersedekah makanan senilai itu kepada fakir miskin tanah haram.</li><li>Jika tidak mampu: puasa 1 hari untuk setiap 1 mud dari nilai tersebut.</li></ol>')}`],
+['lr-lupa','larangan','Melanggar karena lupa, tidak tahu, atau terpaksa','Kapan fidyah gugur',`${T(['Jenis pelanggaran','Lupa / tidak tahu','Karena uzur/kebutuhan'],[['<b>Bersenang-senang</b> (tamattu\'at): pakaian, tutup kepala, wangi, minyak','Tidak wajib fidyah, segera dihentikan','Boleh, tetap wajib fidyah'],['<b>Merusak</b> (itlaf): rambut, kuku, buruan, pohon','Tetap wajib fidyah','Boleh, tetap wajib fidyah'],['Jima\'','Tidak batal dan tanpa dam (qaul jadid)','-']])}`],
+
+['dam','', 'DAM: Jenis & Rinciannya','4 jenis dam secara terperinci',
+`<p><b>Dam</b> (secara bahasa: darah) adalah denda berupa menyembelih hewan, atau penggantinya (puasa atau sedekah makanan), karena melakukan pelanggaran atau meninggalkan kewajiban dalam haji dan umrah. Istilah lain: <b>hadyu</b> dan <b>fidyah</b>.</p>
+<p>Dam dibagi menurut dua sifat:</p>
+<ul><li><b>Tartib</b>: berurutan. Pengganti hanya boleh bila yang pertama tidak mampu. Lawannya <b>takhyir</b>: boleh memilih.</li><li><b>Taqdir</b>: penggantinya sudah ditentukan kadarnya oleh syara'. Lawannya <b>ta'dil</b>: penggantinya dinilai (ditaksir) dengan harga.</li></ul>
+${T(['','Taqdir (kadar ditentukan)','Ta\'dil (dinilai harga)'],[['<b>Tartib</b>',L('dam-1','Jenis 1')+': tamattu\', qiran, fawat, tinggal wajib haji',L('dam-3','Jenis 3')+': jima\', ihshar'],['<b>Takhyir</b>',L('dam-2','Jenis 2')+': cukur, kuku, wangi, pakaian, cumbu',L('dam-4','Jenis 4')+': buruan, pohon tanah haram']])}
+<p>Gunakan ${L('dam-cek','<span class="big">Penentu DAM</span>')} untuk mencari jenis dam per pelanggaran.</p>`],
+['dam-ukuran','dam','Ukuran: mud, sha\', hewan','Takaran yang dipakai',`${T(['Satuan','Perkiraan'],[['1 mud','±0,6–0,7 kg makanan pokok (beras)'],['1 sha\'','4 mud, ±2,5–2,75 kg'],['3 sha\' (fidyah takhyir)','±7,5–8 kg untuk 6 orang miskin (masing-masing ½ sha\')']])}<h3>Syarat hewan dam</h3><p>Sama dengan hewan kurban: kambing (domba minimal 1 tahun atau berganti gigi, kambing kacang 2 tahun), sapi 2 tahun, unta 5 tahun, sehat, tidak cacat. Satu sapi atau unta boleh untuk tujuh dam kambing.</p>${C('Takaran dalam kilogram adalah perkiraan karena mud dan sha\' adalah ukuran volume. Ikuti ketetapan lembaga resmi setempat.')}`],
+['dam-1','dam','Jenis 1: Dam Tartib & Taqdir','Kambing, atau puasa 10 hari',`<h3>Sebab-sebabnya</h3><ol><li>Haji ${L('tamattu','tamattu\'')}</li><li>Haji ${L('qiran','qiran')}</li><li>${L('wuquf-fawat','Tertinggal wuquf (fawat)')}</li><li>${L('wj-miqat','Melewati miqat tanpa ihram')}</li><li>${L('wj-muzdalifah','Meninggalkan mabit Muzdalifah')}</li><li>${L('wj-mina','Meninggalkan mabit Mina')}</li><li>${L('wj-aqabah','Meninggalkan melontar jumrah')}</li><li>${L('wj-wada','Meninggalkan thawaf wada\'')}</li></ol>
+${D('<ol><li>Menyembelih seekor kambing.</li><li>Jika tidak mampu (tidak ada hewan atau tidak ada biaya): <b>puasa 10 hari</b>, yaitu 3 hari selama di tanah suci (setelah ihram haji, sebelum hari nahr) dan 7 hari setelah pulang ke kampung halaman.</li></ol>')}${C('Puasa tidak boleh di hari raya dan hari tasyriq (qaul jadid). Jika 3 hari belum dikerjakan di tanah suci, diqadha di tanah air dengan memberi jarak antara 3 dan 7 hari sekadar 4 hari ditambah lama perjalanan pulang.')}`],
+['dam-2','dam','Jenis 2: Dam Takhyir & Taqdir','Pilih kambing, puasa 3 hari, atau 3 sha\'',`<h3>Sebab-sebabnya</h3><ol><li>${L('lr-rambut','Mencukur/mencabut rambut')} (3 helai atau lebih)</li><li>${L('lr-kuku','Memotong kuku')} (3 kuku atau lebih)</li><li>${L('lr-pakaian','Memakai pakaian berjahit')} (laki-laki)</li><li>${L('lr-kepala','Menutup kepala')} (laki-laki)</li><li>${L('lr-wanita','Menutup wajah/sarung tangan')} (perempuan)</li><li>${L('lr-wangi','Memakai wewangian')}</li><li>${L('lr-minyak','Meminyaki rambut kepala/jenggot')}</li><li>${L('lr-mubasyarah','Bercumbu dengan syahwat')}</li><li>Jima' antara tahallul awal dan tsani (kambing)</li></ol>
+${A('فَفِدْيَةٌ مِنْ صِيَامٍ أَوْ صَدَقَةٍ أَوْ نُسُكٍ','"Maka wajiblah atasnya berfidyah, yaitu berpuasa, atau bersedekah, atau berkurban." (QS. Al-Baqarah: 196)')}
+${D('<p>Boleh memilih salah satu:</p><ol><li>Menyembelih seekor kambing; atau</li><li>Berpuasa 3 hari (boleh di tanah air); atau</li><li>Bersedekah 3 sha\' makanan pokok kepada 6 fakir miskin tanah haram, masing-masing ½ sha\' (2 mud).</li></ol>')}`],
+['dam-3','dam','Jenis 3: Dam Tartib & Ta\'dil','Unta, sapi, 7 kambing, makanan, puasa',`<h3>Sebab 1: ${L('lr-jima','Jima\' sebelum tahallul awal')}</h3>${D('<ol><li>Seekor unta.</li><li>Tidak ada: seekor sapi.</li><li>Tidak ada: 7 ekor kambing.</li><li>Tidak mampu: makanan senilai harga unta, disedekahkan di tanah haram.</li><li>Tidak mampu: puasa 1 hari untuk setiap mud dari nilai makanan itu.</li></ol>')}<h3>Sebab 2: Ihshar (terhalang)</h3><p>Orang yang terhalang menyempurnakan haji/umrah (dihadang musuh, ditahan, dsb.) boleh tahallul di tempat ia terhalang.</p>${D('<ol><li>Menyembelih seekor kambing di tempat terhalang, lalu mencukur dengan niat tahallul.</li><li>Jika tidak mampu: makanan senilai harga kambing.</li><li>Jika tidak mampu: puasa 1 hari per mud.</li></ol>')}${C('Jika ia sebelumnya mensyaratkan (isytirath) saat niat ihram karena sakit, lalu benar-benar sakit, ia tahallul tanpa dam.')}`],
+['dam-4','dam','Jenis 4: Dam Takhyir & Ta\'dil','Buruan & pohon tanah haram',`<h3>Sebab-sebabnya</h3><ol><li>${L('lr-buruan','Membunuh binatang buruan')}</li><li>${L('lr-pohon','Memotong pohon atau tumbuhan tanah haram')}</li></ol>${D('<p>Boleh memilih salah satu:</p><ol><li>Menyembelih hewan yang sepadan (untuk buruan) atau sapi/kambing (untuk pohon besar/kecil); atau</li><li>Menilai harga hewan itu, membeli makanan seharga itu, dan menyedekahkannya kepada fakir miskin tanah haram; atau</li><li>Berpuasa 1 hari untuk setiap 1 mud dari nilai makanan tersebut (sisa kurang dari 1 mud digenapkan 1 hari).</li></ol>')}<h3>Contoh hitungan</h3><p>Harga kambing pengganti seekor kijang dinilai setara 60 mud beras. Pilihannya: sembelih kambing, <i>atau</i> sedekah 60 mud beras, <i>atau</i> puasa 60 hari.</p>`],
+['dam-tempat','dam','Tempat, waktu & penerima dam','Tanah haram',`<ul><li><b>Tempat penyembelihan</b>: tanah haram (Makkah dan sekitarnya). Dagingnya dibagikan kepada fakir miskin tanah haram. Kecuali dam ihshar yang disembelih di tempat terhalang.</li><li><b>Sedekah makanan</b>: juga untuk fakir miskin tanah haram.</li><li><b>Puasa</b>: boleh di mana saja, kecuali 3 hari dam tamattu\'/qiran yang dikerjakan di tanah suci.</li><li><b>Waktu dam tamattu' dan qiran</b>: wajib setelah ihram haji; boleh disembelih setelah selesai umrah; yang utama pada hari nahr.</li><li>Orang yang membayar dam <b>tidak boleh memakan</b> daging dam wajibnya.</li></ul>${C('Praktik pembayaran dam jamaah Indonesia diatur melalui lembaga resmi yang ditunjuk. Ikuti ketentuan pembimbing dan pemerintah yang berlaku.')}`],
+['dam-cek','dam','Penentu DAM','Pilih pelanggaran, lihat dendanya',`<p>Pilih pelanggaran atau kewajiban yang ditinggalkan untuk melihat konsekuensi dan bentuk damnya.</p><div class="tool"><label for="damsel">Pelanggaran / kewajiban yang ditinggalkan</label><select id="damsel"></select><div id="damout"></div></div>`],
+
+['doa','', 'Doa-doa Ma\'tsur','Doa dari Nabi ﷺ dan para sahabat, per tempat',
+`<p><b>Doa ma'tsur</b> adalah doa yang diriwayatkan dari Nabi ﷺ (hadits marfu') atau dari para sahabat (atsar). Di bab ini doa disusun menurut urutan perjalanan, dan setiap doa disertai sumber riwayatnya.</p>
+${C('<p>Selain doa-doa ini, jamaah boleh berdoa dengan bahasa apa pun sesuai hajatnya, terutama di Multazam, Arafah, Shafa-Marwah, dan setelah jumrah Ula dan Wustha. Doa tertentu untuk setiap putaran thawaf dan sa\'i yang ada di sebagian buku manasik merupakan susunan ulama, bukan riwayat dari Nabi ﷺ. Boleh dibaca, tetapi tidak wajib.</p>')}
+<p>Tekan tombol <b>Salin</b> pada setiap doa untuk menyalin teks Arab, latin, dan artinya.</p>`],
+['doa-safar','doa','Doa berangkat & dalam perjalanan','Keluar rumah, pamit, naik kendaraan, singgah',
+Z('Keluar rumah','بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ','Bismillāhi tawakkaltu \'alallāh, lā ḥaula wa lā quwwata illā billāh.','Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.','HR. Abu Dawud dan Tirmidzi')+
+Z('Pamit kepada yang ditinggal','أَسْتَوْدِعُكُمُ اللّٰهَ الَّذِيْ لَا تَضِيْعُ وَدَائِعُهُ','Astaudi\'ukumullāhal-ladzī lā taḍī\'u wadā\'i\'uh.','Aku titipkan kalian kepada Allah yang tidak akan menyia-nyiakan titipan-Nya.','HR. Ibnu Majah dan Ahmad')+
+Z('Doa orang yang ditinggal untuk jamaah','أَسْتَوْدِعُ اللّٰهَ دِيْنَكَ وَأَمَانَتَكَ وَخَوَاتِيْمَ عَمَلِكَ، زَوَّدَكَ اللّٰهُ التَّقْوَى، وَغَفَرَ ذَنْبَكَ، وَيَسَّرَ لَكَ الْخَيْرَ حَيْثُمَا كُنْتَ','Astaudi\'ullāha dīnaka wa amānataka wa khawātīma \'amalik. Zawwadakallāhut-taqwā, wa ghafara dzanbak, wa yassara lakal-khaira ḥaitsumā kunt.','Aku titipkan kepada Allah agamamu, amanahmu, dan akhir amalmu. Semoga Allah membekalimu dengan takwa, mengampuni dosamu, dan memudahkan kebaikan bagimu di mana pun engkau berada.','HR. Tirmidzi dan Abu Dawud')+
+Z('Naik kendaraan / doa safar','اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُوْنَ. اَللّٰهُمَّ إِنَّا نَسْأَلُكَ فِيْ سَفَرِنَا هٰذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى. اَللّٰهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هٰذَا وَاطْوِ عَنَّا بُعْدَهُ. اَللّٰهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيْفَةُ فِي الْأَهْلِ. اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوْءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ','Allāhu akbar (3x). Subḥānal-ladzī sakhkhara lanā hādzā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn. Allāhumma innā nas\'aluka fī safarinā hādzal-birra wat-taqwā, wa minal-\'amali mā tarḍā. Allāhumma hawwin \'alainā safaranā hādzā waṭwi \'annā bu\'dah. Allāhumma antaṣ-ṣāḥibu fis-safari wal-khalīfatu fil-ahl. Allāhumma innī a\'ūdzu bika min wa\'tsā\'is-safari, wa ka\'ābatil-manẓari, wa sū\'il-munqalabi fil-māli wal-ahl.','Allah Mahabesar (3x). Mahasuci Allah yang telah menundukkan kendaraan ini untuk kami, padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami. Ya Allah, kami memohon kepada-Mu dalam perjalanan ini kebaikan dan takwa, serta amal yang Engkau ridhai. Ya Allah, mudahkanlah perjalanan kami ini dan dekatkanlah jaraknya. Ya Allah, Engkaulah pendamping dalam perjalanan dan pengganti (penjaga) bagi keluarga. Ya Allah, aku berlindung kepada-Mu dari kesulitan perjalanan, pemandangan yang menyedihkan, dan kepulangan yang buruk pada harta dan keluarga.','HR. Muslim dari Ibnu Umar')+
+Z('Singgah di suatu tempat (hotel, maktab, tenda)','أَعُوْذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ','A\'ūdzu bikalimātillāhit-tāmmāti min syarri mā khalaq.','Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang Dia ciptakan.','HR. Muslim dari Khaulah binti Hakim')],
+['doa-ihram','doa','Doa ihram & talbiyah','Niat, isytirath, talbiyah, sesudah talbiyah',
+Z('Talbiyah (bacaan Nabi ﷺ)','لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيْكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيْكَ لَكَ','Labbaikallāhumma labbaik, labbaika lā syarīka laka labbaik, innal-ḥamda wan-ni\'mata laka wal-mulk, lā syarīka lak.','Aku penuhi panggilan-Mu ya Allah, aku penuhi panggilan-Mu. Aku penuhi panggilan-Mu, tiada sekutu bagi-Mu, aku penuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan milik-Mu. Tiada sekutu bagi-Mu.','HR. Bukhari dan Muslim dari Ibnu Umar')+
+Z('Tambahan talbiyah Ibnu Umar','لَبَّيْكَ وَسَعْدَيْكَ، وَالْخَيْرُ بِيَدَيْكَ، لَبَّيْكَ وَالرَّغْبَاءُ إِلَيْكَ وَالْعَمَلُ','Labbaika wa sa\'daik, wal-khairu biyadaik, labbaika war-raghbā\'u ilaika wal-\'amal.','Aku penuhi panggilan-Mu dengan penuh kebahagiaan. Segala kebaikan ada di tangan-Mu. Aku penuhi panggilan-Mu; segala harapan dan amal hanya untuk-Mu.','HR. Muslim (atsar Ibnu Umar)')+
+Z('Talbiyah dengan menyebut Tuhan yang Haq','لَبَّيْكَ إِلٰهَ الْحَقِّ','Labbaika ilāhal-ḥaqq.','Aku penuhi panggilan-Mu, wahai Tuhan yang Haq.','HR. Nasa\'i dan Ibnu Majah dari Abu Hurairah')+
+Z('Isytirath (syarat saat niat bagi yang khawatir sakit/terhalang)','اَللّٰهُمَّ مَحِلِّيْ حَيْثُ حَبَسْتَنِيْ','Allāhumma maḥillī ḥaitsu ḥabastanī.','Ya Allah, tempat tahallulku adalah di mana Engkau menahanku.','HR. Bukhari dan Muslim, kisah Dhuba\'ah binti Zubair')+
+Z('Doa sesudah talbiyah','اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ، وَأَعُوْذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ','Allāhumma innī as\'aluka riḍāka wal-jannah, wa a\'ūdzu bika min sakhaṭika wan-nār.','Ya Allah, aku memohon ridha-Mu dan surga, dan aku berlindung kepada-Mu dari murka-Mu dan neraka.','Riwayat Imam Syafi\'i dan Daruquthni dari Khuzaimah bin Tsabit; sanadnya diperbincangkan, namun diamalkan dan dianjurkan oleh Syafi\'iyah. Dilanjutkan dengan shalawat.')+
+`<p>Lafaz niat ihram ada di bab ${L('ihram-niat','Niat Ihram')} dan ${L('ur-ihram','Ihram umrah')}.</p>`],
+['doa-masjid','doa','Doa masuk masjid & melihat Ka\'bah','Masjidil Haram dan Masjid Nabawi',
+Z('Masuk masjid','أَعُوْذُ بِاللّٰهِ الْعَظِيْمِ، وَبِوَجْهِهِ الْكَرِيْمِ، وَسُلْطَانِهِ الْقَدِيْمِ، مِنَ الشَّيْطَانِ الرَّجِيْمِ. بِسْمِ اللّٰهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُوْلِ اللّٰهِ، اَللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ','A\'ūdzu billāhil-\'aẓīm, wa biwajhihil-karīm, wa sulṭānihil-qadīm, minasy-syaiṭānir-rajīm. Bismillāh, waṣ-ṣalātu was-salāmu \'alā rasūlillāh. Allāhummaftaḥ lī abwāba raḥmatik.','Aku berlindung kepada Allah Yang Mahaagung, dengan wajah-Nya yang mulia dan kekuasaan-Nya yang qadim, dari setan yang terkutuk. Dengan nama Allah, shalawat dan salam atas Rasulullah. Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.','HR. Abu Dawud (ta\'awudz), HR. Muslim (doa pintu rahmat), HR. Ibnu Majah (shalawat)')+
+Z('Keluar masjid','بِسْمِ اللّٰهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُوْلِ اللّٰهِ، اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فَضْلِكَ','Bismillāh, waṣ-ṣalātu was-salāmu \'alā rasūlillāh. Allāhumma innī as\'aluka min faḍlik.','Dengan nama Allah, shalawat dan salam atas Rasulullah. Ya Allah, aku memohon karunia-Mu.','HR. Muslim dan Ibnu Majah')+
+Z('Ketika melihat Ka\'bah','اَللّٰهُمَّ زِدْ هٰذَا الْبَيْتَ تَشْرِيْفًا وَتَعْظِيْمًا وَتَكْرِيْمًا وَمَهَابَةً، وَزِدْ مَنْ شَرَّفَهُ وَكَرَّمَهُ مِمَّنْ حَجَّهُ أَوِ اعْتَمَرَهُ تَشْرِيْفًا وَتَكْرِيْمًا وَتَعْظِيْمًا وَبِرًّا','Allāhumma zid hādzal-baita tasyrīfan wa ta\'ẓīman wa takrīman wa mahābah, wa zid man syarrafahū wa karramahū mimman ḥajjahū awi\'tamarahū tasyrīfan wa takrīman wa ta\'ẓīman wa birrā.','Ya Allah, tambahkanlah kemuliaan, keagungan, kehormatan, dan kewibawaan rumah ini. Dan tambahkanlah bagi orang yang memuliakan dan menghormatinya, dari kalangan yang berhaji atau berumrah, kemuliaan, kehormatan, keagungan, dan kebaikan.','Riwayat Imam Syafi\'i dalam al-Umm dan Baihaqi dari Ibnu Juraij (mursal); dianjurkan oleh Syafi\'iyah')+
+Z('Lanjutan doa melihat Ka\'bah','اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ','Allāhumma antas-salām wa minkas-salām, fa ḥayyinā rabbanā bis-salām.','Ya Allah, Engkaulah As-Salam dan dari-Mu keselamatan, maka hidupkanlah kami, wahai Tuhan kami, dengan keselamatan.','Atsar Umar bin Khattab, riwayat Baihaqi')],
+['doa-thawaf','doa','Doa thawaf','Hajar Aswad, rukun Yamani, Maqam Ibrahim',
+Z('Memulai thawaf dan setiap istilam Hajar Aswad','بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَرُ','Bismillāhi wallāhu akbar.','Dengan nama Allah, dan Allah Mahabesar.','Atsar Ibnu Umar, riwayat Baihaqi; takbir saat istilam: HR. Bukhari dari Ibnu Abbas')+
+Z('Tambahan saat memulai thawaf','اَللّٰهُمَّ إِيْمَانًا بِكَ، وَتَصْدِيْقًا بِكِتَابِكَ، وَوَفَاءً بِعَهْدِكَ، وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ','Allāhumma īmānan bik, wa taṣdīqan bikitābik, wa wafā\'an bi\'ahdik, wattibā\'an lisunnati nabiyyika Muḥammadin ṣallallāhu \'alaihi wa sallam.','Ya Allah, (aku thawaf) karena beriman kepada-Mu, membenarkan kitab-Mu, menepati janji-Mu, dan mengikuti sunnah Nabi-Mu Muhammad ﷺ.','Atsar Ali bin Abi Thalib, riwayat Thabrani (sanad lemah); dianjurkan oleh Syafi\'iyah')+
+Z('Antara Rukun Yamani dan Hajar Aswad','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā \'adzāban-nār.','Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa neraka.','HR. Abu Dawud dan Ahmad dari Abdullah bin Saib; QS. Al-Baqarah: 201')+
+Z('Saat raml (3 putaran pertama)','اَللّٰهُمَّ اجْعَلْهُ حَجًّا مَبْرُوْرًا، وَذَنْبًا مَغْفُوْرًا، وَسَعْيًا مَشْكُوْرًا','Allāhummaj\'alhu ḥajjan mabrūrā, wa dzanban maghfūrā, wa sa\'yan masykūrā.','Ya Allah, jadikanlah ini haji yang mabrur, dosa yang diampuni, dan usaha yang diterima. (Pada umrah: ganti "hajjan" dengan "\'umratan".)','Riwayat Imam Syafi\'i dan Baihaqi; diamalkan Syafi\'iyah')+
+Z('Menuju Maqam Ibrahim untuk shalat dua rakaat','وَاتَّخِذُوْا مِنْ مَقَامِ إِبْرَاهِيْمَ مُصَلًّى','Wattakhidzū mim maqāmi Ibrāhīma muṣallā.','Dan jadikanlah sebagian Maqam Ibrahim sebagai tempat shalat.','HR. Muslim dari Jabir; QS. Al-Baqarah: 125. Rakaat pertama membaca Al-Kafirun, rakaat kedua Al-Ikhlas')+
+C('Di <b>Multazam</b> (antara Hajar Aswad dan pintu Ka\'bah) tidak ada lafaz doa khusus dari Nabi ﷺ. Para sahabat menempelkan dada, wajah, dan tangan di sana sambil berdoa sesuai hajatnya (atsar riwayat Abu Dawud dan Baihaqi).')],
+['doa-zamzam','doa','Doa minum air zamzam','Menghadap kiblat, tiga tegukan',
+`${A('مَاءُ زَمْزَمَ لِمَا شُرِبَ لَهُ','"Air zamzam itu sesuai dengan niat orang yang meminumnya." (HR. Ibnu Majah dan Ahmad)')}`+
+Z('Doa ketika minum zamzam','اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ','Allāhumma innī as\'aluka \'ilman nāfi\'ā, wa rizqan wāsi\'ā, wa syifā\'an min kulli dā\'.','Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang luas, dan kesembuhan dari segala penyakit.','Atsar Ibnu Abbas, riwayat Daruquthni dan Hakim')+
+`<p>Adabnya: membaca basmalah, menghadap kiblat, minum dalam tiga tegukan sampai kenyang, dan memuji Allah setelahnya.</p>`],
+['doa-sai','doa','Doa sa\'i','Shafa, Marwah, dan antara pilar hijau',
+Z('Ketika mendekati bukit Shafa (pertama kali)','إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللّٰهِ، فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَنْ يَطَّوَّفَ بِهِمَا، وَمَنْ تَطَوَّعَ خَيْرًا فَإِنَّ اللّٰهَ شَاكِرٌ عَلِيْمٌ. أَبْدَأُ بِمَا بَدَأَ اللّٰهُ بِهِ','Innaṣ-ṣafā wal-marwata min sya\'ā\'irillāh, faman ḥajjal-baita awi\'tamara falā junāḥa \'alaihi an yaṭṭawwafa bihimā, wa man taṭawwa\'a khairan fa innallāha syākirun \'alīm. Abda\'u bimā bada\'allāhu bih.','Sesungguhnya Shafa dan Marwah adalah sebagian syi\'ar Allah. Barangsiapa berhaji ke Baitullah atau berumrah, tidak ada dosa baginya mengerjakan sa\'i antara keduanya. Barangsiapa mengerjakan kebaikan dengan kerelaan hati, sungguh Allah Maha Mensyukuri lagi Maha Mengetahui. Aku memulai dengan apa yang Allah memulainya.','HR. Muslim dari Jabir; QS. Al-Baqarah: 158')+
+Z('Di atas Shafa dan Marwah, menghadap Ka\'bah (dibaca 3 kali, berdoa bebas di antaranya)','اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ. لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ. لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ','Allāhu akbar (3x). Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamd, wa huwa \'alā kulli syai\'in qadīr. Lā ilāha illallāhu waḥdah, anjaza wa\'dah, wa naṣara \'abdah, wa hazamal-aḥzāba waḥdah.','Allah Mahabesar (3x). Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Tiada Tuhan selain Allah semata. Dia telah menepati janji-Nya, menolong hamba-Nya, dan mengalahkan golongan-golongan musuh sendirian.','HR. Muslim dari Jabir (hadits sifat haji Nabi ﷺ)')+
+Z('Di antara dua pilar hijau','رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ','Rabbighfir warḥam, innaka antal-a\'azzul-akram.','Ya Tuhanku, ampunilah dan rahmatilah. Sesungguhnya Engkau Yang Mahaperkasa lagi Mahamulia.','Atsar Ibnu Mas\'ud dan Ibnu Umar, riwayat Ibnu Abi Syaibah dan Thabrani')+
+C('Ayat Shafa-Marwah hanya dibaca ketika pertama kali naik ke Shafa. Pada putaran berikutnya cukup dzikir dan doa di atas bukit.')],
+['doa-arafah','doa','Doa & dzikir di Arafah','Sebaik-baik doa',
+Z('Dzikir dan doa terbaik hari Arafah','لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ','Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamd, wa huwa \'alā kulli syai\'in qadīr.','Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu.','HR. Tirmidzi: "Sebaik-baik doa adalah doa hari Arafah, dan sebaik-baik yang aku dan para nabi sebelumku ucapkan adalah..."')+
+Z('Doa sapu jagat (doa yang paling sering dibaca Nabi ﷺ)','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā \'adzāban-nār.','Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami dari siksa neraka.','HR. Bukhari dan Muslim dari Anas bin Malik')+
+Z('Doa Nabi Adam (memohon ampun)','رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُوْنَنَّ مِنَ الْخَاسِرِيْنَ','Rabbanā ẓalamnā anfusanā wa in lam taghfir lanā wa tarḥamnā lanakūnanna minal-khāsirīn.','Ya Tuhan kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni dan merahmati kami, niscaya kami termasuk orang-orang yang merugi.','QS. Al-A\'raf: 23')+
+Z('Sayyidul istighfar','اَللّٰهُمَّ أَنْتَ رَبِّيْ لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ','Allāhumma anta rabbī lā ilāha illā ant, khalaqtanī wa ana \'abduk, wa ana \'alā \'ahdika wa wa\'dika mastaṭa\'t, a\'ūdzu bika min syarri mā ṣana\'t, abū\'u laka bini\'matika \'alayya, wa abū\'u bidzanbī faghfir lī, fa innahū lā yaghfirudz-dzunūba illā ant.','Ya Allah, Engkau Tuhanku, tiada Tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berada di atas perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku dan mengakui dosaku, maka ampunilah aku. Sungguh tiada yang mengampuni dosa selain Engkau.','HR. Bukhari dari Syaddad bin Aus')+
+`<p>Sunnahnya: menghadap kiblat, mengangkat tangan (HR. Nasa'i dari Usamah bin Zaid), memperbanyak talbiyah, tahlil, istighfar, shalawat, membaca Al-Qur'an, dan mendoakan keluarga serta kaum muslimin. Lihat ${L('wuquf-amalan','Amalan saat wuquf')}.</p>`],
+['doa-muzdalifah','doa','Dzikir di Muzdalifah & Masy\'aril Haram','Pagi 10 Dzulhijjah',
+`${A('فَإِذَا أَفَضْتُمْ مِنْ عَرَفَاتٍ فَاذْكُرُوا اللّٰهَ عِنْدَ الْمَشْعَرِ الْحَرَامِ، وَاذْكُرُوْهُ كَمَا هَدَاكُمْ','"Apabila kamu bertolak dari Arafah, berdzikirlah kepada Allah di Masy\'aril Haram. Dan berdzikirlah kepada-Nya sebagaimana Dia telah memberi petunjuk kepadamu." (QS. Al-Baqarah: 198)')}
+<p>Setelah shalat subuh, Nabi ﷺ menaiki Masy'aril Haram, menghadap kiblat, lalu <b>berdoa, bertakbir, bertahlil, dan mentauhidkan Allah</b> sampai langit sangat terang (HR. Muslim dari Jabir).</p>`+
+Z('Takbir, tahlil, dan tauhid','اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ','Allāhu akbar (3x), lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamd, wa huwa \'alā kulli syai\'in qadīr.','Allah Mahabesar (3x). Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu.','Makna dzikir dalam HR. Muslim dari Jabir')],
+['doa-jumrah','doa','Doa melontar jumrah','Setiap lontaran dan sesudahnya',
+Z('Setiap melontar satu kerikil','اَللّٰهُ أَكْبَرُ','Allāhu akbar.','Allah Mahabesar.','HR. Bukhari dari Ibnu Umar dan HR. Muslim dari Jabir: Nabi ﷺ bertakbir pada setiap kerikil')+
+Z('Setelah selesai melontar jumrah aqabah','اَللّٰهُمَّ اجْعَلْهُ حَجًّا مَبْرُوْرًا وَذَنْبًا مَغْفُوْرًا','Allāhummaj\'alhu ḥajjan mabrūran wa dzanban maghfūrā.','Ya Allah, jadikanlah ini haji yang mabrur dan dosa yang diampuni.','Atsar Ibnu Mas\'ud dan Ibnu Umar, riwayat Ahmad dan Baihaqi')+
+`<p>Setelah melontar jumrah <b>Ula</b> dan <b>Wustha</b>, Nabi ﷺ maju sedikit, berdiri lama menghadap kiblat sambil mengangkat tangan dan berdoa. Setelah jumrah <b>Aqabah</b> beliau tidak berhenti untuk berdoa (HR. Bukhari dari Ibnu Umar). Doa di sini bebas sesuai hajat.</p>
+${C('Sebagian kitab menambahkan bacaan "Bismillāhi wallāhu akbar, rajman lisy-syayāṭīn wa riḍan lir-raḥmān". Ini susunan ulama dan boleh dibaca, namun yang tsabit dari Nabi ﷺ adalah takbir.')}`],
+['doa-nahr','doa','Doa menyembelih & mencukur','Hadyu, dam, halq',
+Z('Ketika menyembelih hadyu/dam/kurban','بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَرُ، اَللّٰهُمَّ هٰذَا مِنْكَ وَلَكَ، اَللّٰهُمَّ تَقَبَّلْ مِنِّيْ','Bismillāhi wallāhu akbar. Allāhumma hādzā minka wa lak. Allāhumma taqabbal minnī.','Dengan nama Allah, dan Allah Mahabesar. Ya Allah, ini dari-Mu dan untuk-Mu. Ya Allah, terimalah dariku.','HR. Muslim (basmalah dan takbir) dan HR. Abu Dawud dari Jabir (hādzā minka wa lak)')+
+`<h3>Saat mencukur</h3><p>Tidak ada lafaz doa khusus dari Nabi ﷺ. Yang diriwayatkan adalah cara: Nabi ﷺ memulai dari sisi kepala sebelah kanan, kemudian kiri (HR. Muslim dari Anas), dan beliau mendoakan orang yang mencukur gundul tiga kali:</p>`+
+Z('Doa Nabi ﷺ bagi yang mencukur','اَللّٰهُمَّ ارْحَمِ الْمُحَلِّقِيْنَ، قَالُوْا: وَالْمُقَصِّرِيْنَ يَا رَسُوْلَ اللّٰهِ؟ قَالَ: وَالْمُقَصِّرِيْنَ','Allāhummarḥamil-muḥalliqīn. Qālū: wal-muqaṣṣirīna yā rasūlallāh? Qāla: wal-muqaṣṣirīn.','Ya Allah, rahmatilah orang-orang yang mencukur gundul. Para sahabat bertanya: dan orang yang memendekkan, wahai Rasulullah? Beliau menjawab (pada kali keempat): dan orang-orang yang memendekkan.','HR. Bukhari dan Muslim dari Ibnu Umar')+
+C('Syafi\'iyah menganjurkan menghadap kiblat, bertakbir saat mencukur, dan berdoa memohon ampunan setelahnya.')],
+['doa-tasyriq','doa','Takbir & dzikir hari tasyriq','10–13 Dzulhijjah',
+`${A('وَاذْكُرُوا اللّٰهَ فِيْ أَيَّامٍ مَعْدُوْدَاتٍ','"Dan berdzikirlah kepada Allah pada hari-hari yang telah ditentukan." (QS. Al-Baqarah: 203)')}`+
+Z('Takbir hari raya dan hari tasyriq','اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ، وَاللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ، وَلِلّٰهِ الْحَمْدُ','Allāhu akbar, Allāhu akbar, lā ilāha illallāh, wallāhu akbar, Allāhu akbar, wa lillāhil-ḥamd.','Allah Mahabesar, Allah Mahabesar. Tiada Tuhan selain Allah. Allah Mahabesar, Allah Mahabesar, dan bagi Allah segala puji.','Atsar Ibnu Mas\'ud, riwayat Ibnu Abi Syaibah')+
+`<p>Hari tasyriq disebut Nabi ﷺ sebagai "hari makan, minum, dan dzikir kepada Allah" (HR. Muslim dari Nubaisyah). Jamaah memperbanyak takbir setelah shalat dan setiap melontar.</p>`],
+['doa-madinah','doa','Doa ziarah di Madinah','Salam kepada Nabi ﷺ, Baqi\'',
+C('Ziarah ke Madinah bukan bagian dari manasik haji, tetapi sangat dianjurkan. Shalat di Masjid Nabawi lebih utama 1.000 kali dari masjid lain selain Masjidil Haram (HR. Bukhari dan Muslim).')+
+Z('Salam kepada Rasulullah ﷺ, Abu Bakar, dan Umar','اَلسَّلَامُ عَلَيْكَ يَا رَسُوْلَ اللّٰهِ، اَلسَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، اَلسَّلَامُ عَلَيْكَ يَا عُمَرُ','Assalāmu \'alaika yā rasūlallāh. Assalāmu \'alaika yā Abā Bakr. Assalāmu \'alaika yā \'Umar.','Salam sejahtera atasmu wahai Rasulullah. Salam sejahtera atasmu wahai Abu Bakar. Salam sejahtera atasmu wahai Umar.','Atsar Ibnu Umar, riwayat Malik dalam al-Muwaththa\' dan Baihaqi (Ibnu Umar mengucapkan "yā abatāh" untuk ayahnya, Umar)')+
+Z('Ziarah makam Baqi\' dan kubur kaum muslimin','اَلسَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِيْنَ وَالْمُسْلِمِيْنَ، وَإِنَّا إِنْ شَاءَ اللّٰهُ بِكُمْ لَلَاحِقُوْنَ، نَسْأَلُ اللّٰهَ لَنَا وَلَكُمُ الْعَافِيَةَ','Assalāmu \'alaikum ahlad-diyāri minal-mu\'minīna wal-muslimīn, wa innā in syā\'allāhu bikum lalāḥiqūn, nas\'alullāha lanā wa lakumul-\'āfiyah.','Salam sejahtera atas kalian, wahai penghuni kubur dari kalangan mukminin dan muslimin. Sesungguhnya kami, insya Allah, akan menyusul kalian. Kami memohon kepada Allah keselamatan bagi kami dan kalian.','HR. Muslim dari Buraidah')+
+Z('Doa khusus penghuni Baqi\'','اَللّٰهُمَّ اغْفِرْ لِأَهْلِ بَقِيْعِ الْغَرْقَدِ','Allāhummaghfir li ahli Baqī\'il-gharqad.','Ya Allah, ampunilah penghuni Baqi\' al-Gharqad.','HR. Muslim dari Aisyah')],
+['doa-pulang','doa','Doa pulang & menyambut jamaah','Kembali ke tanah air',
+Z('Doa safar ketika pulang (ditambahkan pada doa safar)','آيِبُوْنَ، تَائِبُوْنَ، عَابِدُوْنَ، لِرَبِّنَا حَامِدُوْنَ','Āyibūna, tā\'ibūna, \'ābidūna, lirabbinā ḥāmidūn.','Kami kembali, bertaubat, beribadah, dan kepada Tuhan kami kami memuji.','HR. Muslim dari Ibnu Umar')+
+Z('Sepulang haji atau umrah, di setiap tempat yang tinggi','لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ، آيِبُوْنَ تَائِبُوْنَ عَابِدُوْنَ سَاجِدُوْنَ لِرَبِّنَا حَامِدُوْنَ، صَدَقَ اللّٰهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ','Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa \'alā kulli syai\'in qadīr. Āyibūna tā\'ibūna \'ābidūna sājidūna lirabbinā ḥāmidūn. Ṣadaqallāhu wa\'dah, wa naṣara \'abdah, wa hazamal-aḥzāba waḥdah.','Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Kami kembali, bertaubat, beribadah, bersujud, dan memuji Tuhan kami. Allah telah menepati janji-Nya, menolong hamba-Nya, dan mengalahkan golongan musuh sendirian.','HR. Bukhari dan Muslim dari Ibnu Umar (diawali takbir 3 kali di setiap tanjakan)')+
+Z('Doa Nabi ﷺ untuk jamaah haji','اَللّٰهُمَّ اغْفِرْ لِلْحَاجِّ وَلِمَنِ اسْتَغْفَرَ لَهُ الْحَاجُّ','Allāhummaghfir lil-ḥājji wa limanistaghfara lahul-ḥājj.','Ya Allah, ampunilah orang yang berhaji dan orang yang dimohonkan ampun oleh orang yang berhaji.','HR. Hakim dan Baihaqi dari Abu Hurairah. Karena itu disunnahkan meminta didoakan oleh jamaah yang baru pulang')],
+
+['alur','', 'Alur Manasik Praktis','Urutan langkah umrah dan haji',`<p>Ringkasan urutan amalan dari awal sampai akhir. Setiap langkah dapat diklik untuk membuka penjelasannya.</p>`],
+['alur-umrah','alur','Alur Umrah','5 langkah',`<ol><li>Persiapan ihram di hotel/miqat: mandi, wangi, pakaian ihram. ${L('ihram-sunnah','Lihat')}</li><li>Niat ihram umrah di miqat, lalu talbiyah. ${L('ur-ihram','Lihat')}</li><li>Thawaf umrah 7 putaran, shalat 2 rakaat, minum zamzam. ${L('ur-thawaf','Lihat')}</li><li>Sa'i 7 kali dari Shafa ke Marwah. ${L('ur-sai','Lihat')}</li><li>Mencukur/memotong rambut. Selesai umrah, tahallul. ${L('ur-cukur','Lihat')}</li></ol>`],
+['alur-haji','alur','Manasik Haji Tamattu\'','Umrah dulu, lalu haji (8–13 Dzh)',`${T(['Waktu','Tempat','Amalan'],[
+['8 Dzh','Makkah → Mina','Ihram haji, talbiyah, mabit di Mina (sunnah). '+L('sn-tarwiyah','Lihat')],
+['9 Dzh','Arafah','Wuquf mulai zawal sampai maghrib (rukun). '+L('rukun-wuquf','Lihat')],
+['Malam 10','Muzdalifah','Mabit, shalat jamak, ambil kerikil (wajib). '+L('wj-muzdalifah','Lihat')],
+['10 Dzh','Mina','Lontar jumrah aqabah (wajib) → dam/hadyu → cukur (rukun) = tahallul awal. '+L('wj-aqabah','Lihat')],
+['10 Dzh dst.','Makkah','Thawaf ifadhah (rukun) + sa\'i (rukun) = tahallul tsani. '+L('rukun-thawaf','Lihat')],
+['Malam 11–13','Mina','Mabit di Mina (wajib). '+L('wj-mina','Lihat')],
+['11–13 Dzh','Mina','Lontar Ula, Wustha, Aqabah setiap hari (wajib). '+L('wj-tasyriq','Lihat')],
+['Sebelum pulang','Makkah','Thawaf wada\' (wajib). '+L('wj-wada','Lihat')]])}`],
+['alur-qiran','alur','Manasik Haji Qiran','Haji dan umrah dalam satu ihram',
+`<p>Pada haji qiran, jamaah berihram untuk <b>haji dan umrah sekaligus</b> dari miqat, lalu tetap dalam ihram sampai selesai haji. Menurut madzhab Syafi'i, amalan umrah masuk ke dalam amalan haji: <b>satu thawaf ifadhah dan satu sa'i</b> mencukupi untuk keduanya. Lihat ${L('qiran','Haji Qiran')}.</p>
+<h3>Niat di miqat</h3>
+${A('نَوَيْتُ الْحَجَّ وَالْعُمْرَةَ وَأَحْرَمْتُ بِهِمَا لِلّٰهِ تَعَالَى','Nawaitul hajja wal \'umrata wa ahramtu bihimā lillāhi ta\'ālā. "Aku berniat haji dan umrah dan berihram dengan keduanya karena Allah Ta\'ala."')}
+${A('لَبَّيْكَ اللّٰهُمَّ حَجًّا وَعُمْرَةً','Labbaikallāhumma ḥajjan wa \'umratan. (Talbiyah Nabi ﷺ saat qiran, HR. Muslim dari Anas)')}
+${T(['Waktu','Tempat','Amalan'],[
+['Sebelum ihram','Hotel / miqat','Mandi, wangi badan, pakaian ihram, shalat sunnah ihram (sunnah). '+L('ihram-sunnah','Lihat')],
+['Di miqat','Miqat','Niat haji dan umrah sekaligus, talbiyah (rukun + wajib ihram dari miqat). '+L('wj-miqat','Lihat')],
+['Tiba di Makkah','Masjidil Haram','Thawaf qudum (sunnah). '+L('sn-makkah','Lihat')],
+['Setelah qudum','Mas\'a','Sa\'i haji dan umrah sekaligus (boleh sekarang, tidak diulang setelah ifadhah). '+L('rukun-sai','Lihat')],
+['Sampai 8 Dzh','Makkah','Tetap berihram, <b>tidak tahallul</b>, menjauhi larangan ihram. '+L('larangan','Lihat')],
+['8 Dzh','Mina','Menuju Mina tanpa ihram baru, mabit malam 9 (sunnah). '+L('sn-tarwiyah','Lihat')],
+['9 Dzh','Arafah','Wuquf (rukun). '+L('rukun-wuquf','Lihat')],
+['Malam 10','Muzdalifah','Mabit, ambil kerikil (wajib). '+L('wj-muzdalifah','Lihat')],
+['10 Dzh','Mina','Lontar jumrah aqabah (wajib) → sembelih dam qiran → cukur (rukun) = tahallul awal. '+L('wj-aqabah','Lihat')],
+['10 Dzh dst.','Makkah','Thawaf ifadhah (rukun), ditambah sa\'i bila belum sa\'i setelah qudum = tahallul tsani. Haji dan umrah selesai bersamaan. '+L('rukun-thawaf','Lihat')],
+['Malam 11–13','Mina','Mabit di Mina (wajib). '+L('wj-mina','Lihat')],
+['11–13 Dzh','Mina','Lontar Ula, Wustha, Aqabah setiap hari (wajib). '+L('wj-tasyriq','Lihat')],
+['Sebelum pulang','Makkah','Thawaf wada\' (wajib). '+L('wj-wada','Lihat')]])}
+${D('<p>Haji qiran <b>wajib dam</b>, sama dengan tamattu\'. '+DAM1+'</p><p>Puasa 3 hari dikerjakan setelah ihram dan sebelum hari nahr.</p>')}
+${C('Qiran cocok bagi jamaah yang tiba di Makkah dekat hari wuquf. Masa berihramnya panjang, karena itu jamaah perlu benar-benar menjaga larangan ihram sejak dari miqat sampai tahallul.')}`],
+['alur-ifrad','alur','Manasik Haji Ifrad','Haji dulu, umrah sesudahnya',
+`<p>Pada haji ifrad, jamaah berihram untuk <b>haji saja</b> dari miqat, tetap berihram sampai selesai haji, lalu mengerjakan umrah setelah haji. Menurut madzhab Syafi'i, ifrad adalah cara yang paling utama bila umrahnya dikerjakan pada tahun yang sama. Lihat ${L('ifrad','Haji Ifrad')}.</p>
+<h3>Niat di miqat</h3>
+${A('نَوَيْتُ الْحَجَّ وَأَحْرَمْتُ بِهِ لِلّٰهِ تَعَالَى','Nawaitul hajja wa ahramtu bihī lillāhi ta\'ālā. "Aku berniat haji dan berihram dengannya karena Allah Ta\'ala."')}
+${A('لَبَّيْكَ اللّٰهُمَّ حَجًّا','Labbaikallāhumma ḥajjan.')}
+<h3>Bagian pertama: haji</h3>
+${T(['Waktu','Tempat','Amalan'],[
+['Sebelum ihram','Hotel / miqat','Mandi, wangi badan, pakaian ihram, shalat sunnah ihram (sunnah). '+L('ihram-sunnah','Lihat')],
+['Di miqat','Miqat','Niat haji, talbiyah (rukun + wajib ihram dari miqat). '+L('ihram-niat','Lihat')],
+['Tiba di Makkah','Masjidil Haram','Thawaf qudum (sunnah). '+L('sn-makkah','Lihat')],
+['Setelah qudum','Mas\'a','Sa\'i haji (boleh sekarang, tidak diulang setelah ifadhah). '+L('rukun-sai','Lihat')],
+['Sampai 8 Dzh','Makkah','Tetap berihram, <b>tidak tahallul</b>, menjauhi larangan ihram. '+L('larangan','Lihat')],
+['8 Dzh','Mina','Menuju Mina, mabit malam 9 (sunnah). '+L('sn-tarwiyah','Lihat')],
+['9 Dzh','Arafah','Wuquf (rukun). '+L('rukun-wuquf','Lihat')],
+['Malam 10','Muzdalifah','Mabit, ambil kerikil (wajib). '+L('wj-muzdalifah','Lihat')],
+['10 Dzh','Mina','Lontar jumrah aqabah (wajib) → cukur (rukun) = tahallul awal. '+L('wj-aqabah','Lihat')],
+['10 Dzh dst.','Makkah','Thawaf ifadhah (rukun), ditambah sa\'i bila belum = tahallul tsani. '+L('rukun-thawaf','Lihat')],
+['Malam 11–13','Mina','Mabit di Mina (wajib). '+L('wj-mina','Lihat')],
+['11–13 Dzh','Mina','Lontar Ula, Wustha, Aqabah setiap hari (wajib). '+L('wj-tasyriq','Lihat')]])}
+<h3>Bagian kedua: umrah sesudah haji</h3>
+${T(['Langkah','Tempat','Amalan'],[
+['1','Tanah halal (Tan\'im, Ji\'ranah, atau Hudaibiyah)','Keluar dari tanah haram, mandi, berpakaian ihram, niat umrah, talbiyah. '+L('umrah-wajib','Lihat')],
+['2','Masjidil Haram','Thawaf umrah. '+L('ur-thawaf','Lihat')],
+['3','Mas\'a','Sa\'i umrah. '+L('ur-sai','Lihat')],
+['4','Makkah','Cukur = tahallul, umrah selesai. '+L('ur-cukur','Lihat')],
+['Sebelum pulang','Makkah','Thawaf wada\' (wajib). '+L('wj-wada','Lihat')]])}
+${D('<p>Haji ifrad <b>tidak wajib dam</b>, selama tidak meninggalkan wajib haji atau melanggar larangan ihram.</p>')}
+${C('Umrah tidak boleh dimulai sebelum selesai seluruh amalan haji, termasuk melontar dan mabit hari tasyriq. Bila pada bulan haji jamaah ifrad berumrah lebih dulu lalu berhaji, ia berubah menjadi tamattu\' dan wajib dam.')}`],
+['tanya','', 'Tanya-Jawab Manasik','Kasus umum dan kompleks, per tema',
+`<p>Bab ini menjawab kasus-kasus yang sering muncul dari jamaah, dari yang sederhana sampai yang rumit, dikelompokkan per tema. Gunakan kotak pencarian untuk menemukan kasus tertentu dengan cepat. Jawaban mengikuti madzhab Syafi'i; pendapat madzhab lain disebutkan bila diperlukan.</p>`],
+['tk-ihram','tanya','Ihram, miqat & larangan ihram','Niat di pesawat, lupa niat, pakaian, sabun, masker',`<p>Kasus-kasus seputar miqat, niat ihram, dan pelanggaran larangan ihram yang sering terjadi.</p>`],
+['tk-thawaf','tanya','Thawaf & sa\'i','Batal wudhu, ragu putaran, hukum thawaf ifadhah',`<p>Kasus-kasus seputar thawaf dan sa'i, termasuk status thawaf ifadhah.</p>`],
+['tk-armuzna','tanya','Arafah, Muzdalifah & Mina','Wuquf, murur, jumrah, mabit, nafar',`<p>Kasus-kasus pada puncak haji (Armuzna): wuquf, mabit di Muzdalifah dan Mina, melontar jumrah, dan nafar.</p>`],
+['tk-tahallul','tanya','Tahallul & cukur','Tahallul awal-tsani, cukur pada tamattu\'',`<p>Kasus-kasus seputar tahallul dan mencukur rambut.</p>`],
+['tk-perempuan','tanya','Jamaah perempuan','Haid, istihadhah, mahram',`<p>Kasus-kasus khusus jamaah perempuan.</p>`],
+['tk-lansia','tanya','Jamaah sakit, lansia & wafat','Beser, badal haji, wafat saat berihram',`<p>Kasus-kasus jamaah yang sakit, lanjut usia, atau wafat di tanah suci.</p>`],
+['tk-dam','tanya','Dam & jenis haji','Tempat dam, puasa pengganti, tamattu\' ke Madinah',`<p>Kasus-kasus seputar pembayaran dam dan pilihan jenis haji.</p>`],
+['tk-umrah','tanya','Umrah & ibadah selama di Makkah','Umrah berulang, badal umrah, shalat qashar',`<p>Kasus-kasus umrah dan ibadah sehari-hari selama tinggal di Makkah.</p>`],
+
+['q-miqat-jeddah','tk-ihram','Jamaah lewat Jeddah: niat ihram di pesawat atau di bandara?','Keduanya dipakai; ada fatwa MUI',
+`<p>Ada dua pendapat yang dipakai jamaah Indonesia:</p>
+<ol><li><b>Di atas pesawat</b>, ketika sejajar dengan miqat (Yalamlam atau Qarnul Manazil). Ini pendapat yang lebih hati-hati dan sesuai pendapat madzhab Syafi'i: siapa yang melintasi garis miqat menuju Makkah wajib berihram di situ.</li><li><b>Di Bandara King Abdul Aziz Jeddah</b>, berdasarkan Keputusan Komisi Fatwa MUI tanggal 28 Maret 1980 yang dikukuhkan kembali pada 19 September 1981. Menurut fatwa ini, berihram di Jeddah sah dan tidak wajib dam.</li></ol>
+${C('Bagi yang memilih niat di pesawat: kenakan kain ihram sejak embarkasi di tanah air, lalu berniat ketika pramugari atau pembimbing mengumumkan pesawat sudah sejajar miqat. Jamaah gelombang pertama yang ke Madinah lebih dahulu berihram di Dzul Hulaifah (Bir Ali).')}`],
+['q-lupa-niat','tk-ihram','Lupa berniat ihram di miqat, baru ingat di hotel Makkah','Kembali ke miqat atau bayar dam',
+`<ul><li><b>Yang utama</b>: kembali ke miqat yang dilewati (atau miqat lain yang jaraknya ke Makkah sama), lalu berniat ihram di sana. Jika kembali sebelum mengerjakan amalan apa pun, ia tidak terkena dam.</li><li><b>Jika tidak kembali</b>: ia berniat ihram dari tempatnya sekarang, ibadahnya sah, dan wajib dam (${L('dam-1','dam tartib & taqdir')}).</li><li>Jika ia sudah mengerjakan amalan (misalnya thawaf) sebelum kembali, dam tetap wajib walaupun ia kembali.</li></ul>
+${K('Selama belum berniat, ia belum berihram. Thawaf dan sa\'i yang dikerjakan sebelum niat tidak dihitung sebagai umrah, dan harus diulang setelah berniat.')}`],
+['q-pakaian-lupa','tk-ihram','Sudah niat ihram, ternyata masih memakai celana dalam, kaus kaki, atau peci','Lupa atau tidak tahu: lepas segera, tanpa fidyah',
+`<p>Memakai pakaian berjahit (bagi laki-laki), menutup kepala, wewangian, dan minyak rambut termasuk pelanggaran jenis <b>bersenang-senang</b> (<i>tamattu'at</i>).</p>
+<ul><li>Jika karena <b>lupa</b> atau <b>tidak tahu hukumnya</b>: segera dilepas begitu ingat atau tahu, dan <b>tidak wajib fidyah</b>.</li><li>Jika sengaja dan tahu hukumnya: berdosa dan wajib ${L('dam-2','fidyah takhyir')}.</li><li>Jika memang perlu (misalnya kedinginan atau sakit): boleh, tetapi tetap wajib fidyah.</li></ul>
+<p>Lihat tabel ${L('lr-lupa','Melanggar karena lupa, tidak tahu, atau terpaksa')}.</p>`],
+['q-sabun-wangi','tk-ihram','Mandi dengan sabun atau sampo wangi saat berihram','Fidyah bila sengaja; gunakan sabun tanpa wangi',
+`<ul><li>Sabun, sampo, pasta gigi, tisu basah, dan losion yang <b>wangi</b> termasuk wewangian. Memakainya dengan sengaja setelah niat ihram mewajibkan ${L('dam-2','fidyah takhyir')}.</li><li>Jika lupa atau tidak tahu: tidak ada fidyah; segera bilas sampai baunya hilang.</li><li>Mandi dan keramas dengan sabun <b>tanpa wewangian</b> diperbolehkan. Siapkan sabun dan sampo tanpa wangi sejak dari tanah air.</li></ul>`],
+['q-masker','tk-ihram','Bolehkah memakai masker saat berihram?','Laki-laki boleh; perempuan dengan catatan',
+`<ul><li><b>Laki-laki</b>: menurut madzhab Syafi'i, laki-laki yang berihram boleh menutup wajahnya. Yang dilarang adalah menutup kepala. Masker tidak menimbulkan fidyah.</li><li><b>Perempuan</b>: dilarang menutup wajah. Masker menutup sebagian wajah, sehingga hanya boleh dipakai karena kebutuhan (misalnya sakit, debu, atau pencegahan penularan), dan menurut Syafi'iyah tetap wajib ${L('dam-2','fidyah takhyir')}.</li></ul>
+${C('Sebagian ulama dan pembimbing memberi keringanan bagi perempuan yang memakai masker karena kebutuhan kesehatan. Bicarakan dengan pembimbing ibadah rombongan.')}`],
+['q-sisir','tk-ihram','Rambut rontok saat menyisir, mandi, atau menggaruk kepala','Yakin karena perbuatannya: fidyah; ragu: tidak',
+`<ul><li>Rambut yang rontok <b>sendiri</b> tanpa perbuatan apa pun: tidak ada fidyah.</li><li>Rambut yang <b>yakin</b> tercabut karena menyisir atau menggaruk dengan keras: 1 helai = 1 mud, 2 helai = 2 mud, 3 helai atau lebih = ${L('dam-2','fidyah takhyir')}.</li><li>Jika <b>ragu</b> apakah rontok karena sisir atau memang sudah lepas: tidak ada fidyah.</li></ul>
+<p>Saran: selama berihram, keramas dan garuk kepala dengan ujung jari secara perlahan, dan jangan menyisir.</p>`],
+
+['q-batal-wudhu','tk-thawaf','Wudhu batal di tengah thawaf, atau tersentuh lawan jenis saat berdesakan','Wudhu lalu lanjutkan; masalah sentuhan',
+`<h3>Batal wudhu di tengah thawaf</h3>
+<p>Ia keluar untuk berwudhu, lalu kembali dan melanjutkan dari tempat wudhunya batal. Putaran yang sudah dikerjakan tetap dihitung. Mengulang thawaf dari awal hukumnya sunnah.</p>
+<h3>Tersentuh kulit lawan jenis yang bukan mahram</h3>
+<ul><li>Menurut pendapat yang kuat dalam madzhab Syafi'i, bersentuhan kulit langsung dengan lawan jenis yang bukan mahram membatalkan wudhu, termasuk saat thawaf.</li><li>Dalam madzhab Syafi'i ada pendapat lain bahwa wudhu orang yang <b>tersentuh</b> (bukan yang menyentuh) tidak batal.</li><li>Menurut madzhab Maliki dan Hanafi, sentuhan tanpa syahwat tidak membatalkan wudhu.</li></ul>
+${C('Dalam keadaan berdesakan yang sulit dihindari, banyak pembimbing mengizinkan jamaah mengikuti pendapat yang tidak membatalkan. Pakailah pakaian lengan panjang dan sarung tangan tipis (bagi yang tidak berihram) untuk mengurangi sentuhan kulit.')}`],
+['q-ragu-putaran','tk-thawaf','Ragu sudah 5 atau 6 putaran thawaf (atau sa\'i)','Ambil yang lebih sedikit',
+`<ul><li>Jika ragu <b>di tengah</b> thawaf atau sa'i: ambil bilangan yang lebih sedikit (5), lalu tambah putaran sampai yakin genap 7.</li><li>Jika ragu <b>setelah selesai</b> dan sudah meninggalkan tempat: tidak perlu diulang. Keraguan setelah ibadah selesai tidak diperhitungkan.</li><li>Jika teman rombongan yang dipercaya memberi tahu jumlahnya, boleh berpegang pada keterangannya.</li></ul>`],
+['q-hijr','tk-thawaf','Thawaf melewati bagian dalam Hijir Ismail','Putaran itu tidak dihitung',
+`<p>Hijir Ismail termasuk bagian dari Ka'bah. Thawaf harus mengelilingi Ka'bah di luar Hijir Ismail. Putaran yang memotong masuk ke dalam Hijir Ismail <b>tidak dihitung</b>, sehingga harus diganti satu putaran. Jika baru menyadarinya setelah selesai dan putarannya kurang dari 7, thawaf belum sah dan harus disempurnakan.</p>`],
+['q-lantai-atas','tk-thawaf','Thawaf dan sa\'i di lantai atas atau memakai kursi roda/skuter','Sah',
+`<p>Thawaf di lantai atas atau di area perluasan Masjidil Haram sah, selama masih di dalam masjid dan Ka'bah berada di sebelah kiri. Sa'i di lantai atas jalur mas'a juga sah. Thawaf dan sa'i dengan kursi roda, skuter, atau didorong orang lain sah, sesuai Fatwa MUI No. 40 Tahun 2011 yang membolehkan alat bantu bagi jamaah sakit.</p>`],
+['q-sai-sebelum-thawaf','tk-thawaf','Mengerjakan sa\'i sebelum thawaf','Tidak sah, ulang setelah thawaf',
+`<p>Salah satu syarat sah sa'i adalah dikerjakan setelah thawaf yang sah. Sa'i yang dikerjakan sebelum thawaf <b>tidak sah</b>. Ia harus thawaf terlebih dahulu, lalu mengulang sa'i. Lihat ${L('sai-syarat','Syarat sah sa\'i')}.</p>`],
+['q-sai-terputus','tk-thawaf','Sa\'i terputus karena shalat berjamaah atau istirahat','Boleh, lanjutkan dari tempat berhenti',
+`<p>Bersambung antarputaran (<i>muwalah</i>) dalam sa'i hukumnya sunnah, bukan syarat. Jika iqamah dikumandangkan atau ia kelelahan, ia boleh shalat atau istirahat, lalu melanjutkan dari tempat ia berhenti. Hal yang sama berlaku pada thawaf yang terputus karena shalat berjamaah.</p>`],
+['q-shalat-thawaf-makruh','tk-thawaf','Shalat dua rakaat thawaf di waktu terlarang (setelah subuh atau ashar)','Boleh',
+`<p>Menurut madzhab Syafi'i, shalat yang memiliki sebab yang mendahuluinya, seperti shalat sunnah thawaf, boleh dikerjakan pada waktu terlarang. Selain itu, shalat di Masjidil Haram dikecualikan dari larangan waktu. Jadi shalat dua rakaat thawaf boleh dikerjakan kapan saja setelah thawaf.</p>`],
+['q-gabung-wada','tk-thawaf','Bolehkah thawaf ifadhah sekaligus menjadi thawaf wada\'?','Berbeda menurut madzhab',
+`${T(['Madzhab','Hukum'],[
+['Syafi\'i (mu\'tamad)','Thawaf wada\' adalah ibadah tersendiri yang dikerjakan setelah seluruh manasik selesai. Yang utama: thawaf ifadhah dulu, lalu thawaf wada\' menjelang berangkat'],
+['Maliki','Thawaf wada\' hukumnya sunnah dan cukup tercapai dengan thawaf ifadhah yang dikerjakan terakhir'],
+['Hanbali','Jika thawaf ifadhah ditunda sampai saat akan berangkat, thawaf itu sudah mencukupi dari thawaf wada\'']])}
+${C('Jamaah lansia atau sakit yang berat thawaf dua kali boleh mengakhirkan thawaf ifadhah sampai menjelang pulang, dengan niat ifadhah, lalu langsung berangkat. Hal ini mengikuti pendapat madzhab Maliki dan Hanbali. Konsultasikan dengan pembimbing ibadah.')}`],
+
+['q-tanggal-wuquf','tk-armuzna','Tanggal 9 Dzulhijjah di Indonesia berbeda dengan di Saudi. Wuquf ikut yang mana?','Ikut ketetapan di Arafah',
+`<p>Wuquf dikerjakan pada 9 Dzulhijjah menurut ketetapan pemerintah Arab Saudi, bersama seluruh jamaah haji di Arafah. Perbedaan penanggalan di Indonesia hanya berpengaruh pada puasa Arafah dan shalat Idul Adha bagi yang tidak berhaji.</p>`],
+['q-safari-wukuf','tk-armuzna','Jamaah sakit dirawat di rumah sakit saat wuquf','Safari wukuf; hadir sesaat sudah sah',
+`<ul><li>Wuquf sah dengan hadir sesaat di Arafah pada waktunya, termasuk dalam keadaan berbaring di ambulans atau bus. Karena itu jamaah sakit dibawa ke Arafah melalui program <b>safari wukuf</b>.</li><li>Menurut madzhab Syafi'i, orang yang <b>hilang kesadaran</b> (pingsan atau koma) sepanjang waktu wuquf tidak sah wuqufnya. Ia tidak dapat dibadalkan wuquf saja; ketentuannya mengikuti ${L('q-badal-haji','badal haji')}.</li><li>Orang yang tidur di Arafah sah wuqufnya.</li></ul>`],
+['q-murur','tk-armuzna','Skema murur: melintas Muzdalifah di dalam bus tanpa turun','Sah menurut fatwa MUI',
+`<p>Murur adalah melintasi Muzdalifah di dalam kendaraan tanpa turun, lalu langsung ke Mina. Skema ini diterapkan untuk jamaah lansia, risiko tinggi, dan pendampingnya karena kepadatan Muzdalifah.</p>
+<ul><li><b>Lewat Muzdalifah setelah tengah malam</b>: mabitnya sah menurut madzhab Syafi'i, karena mabit cukup dengan hadir sesaat pada paruh kedua malam, termasuk di dalam kendaraan.</li><li><b>Lewat sebelum tengah malam</b>: Ijtima Ulama Komisi Fatwa MUI VIII tahun 2024 (Fatwa No. 11/Ijtima' Ulama/VIII/2024) dan PBNU menetapkan bahwa bagi jamaah yang beruzur, haji tetap sah dan tidak wajib dam, karena kepadatan mengancam keselamatan.</li></ul>
+<p>Lihat ${L('wj-muzdalifah','Mabit di Muzdalifah')}.</p>`],
+['q-lontar-zawal','tk-armuzna','Bolehkah melontar jumrah hari tasyriq sebelum dhuhur?','Mu\'tamad: tidak sah',
+`<ul><li>Menurut pendapat mu'tamad madzhab Syafi'i, waktu melontar pada 11, 12, dan 13 Dzulhijjah dimulai setelah tergelincir matahari (dhuhur). Lontaran sebelum itu <b>tidak sah</b> dan harus diulang setelah dhuhur.</li><li>Sebagian ulama membolehkan melontar hari tasyriq sejak pagi. Pendapat ini kadang dipakai untuk menghindari kepadatan, namun pendapat ini lebih lemah di kalangan Syafi'iyah.</li><li>Melontar jumrah aqabah pada <b>10 Dzulhijjah</b> boleh sejak lewat tengah malam.</li></ul>
+${C('Ikuti jadwal melontar yang ditetapkan petugas haji untuk setiap maktab. Jadwal itu disusun demi keselamatan, dan waktu ada\' melontar berlangsung sampai akhir hari tasyriq.')}`],
+['q-lontar-malam','tk-armuzna','Melontar jumrah pada malam hari atau menggabung lontaran beberapa hari','Sah',
+`<ul><li>Melontar pada malam hari sah. Waktunya berlangsung sampai terbit fajar hari berikutnya, bahkan bisa ditunda sampai akhir hari tasyriq.</li><li>Lontaran hari yang tertinggal boleh dikerjakan pada hari tasyriq berikutnya dan tetap dihitung <i>ada'</i>, tanpa dam. Syaratnya: tertib per hari. Selesaikan dulu ketiga jumrah untuk hari yang tertinggal (Ula, Wustha, Aqabah), baru kemudian ketiga jumrah untuk hari itu.</li><li>Batas akhirnya terbenam matahari 13 Dzulhijjah.</li></ul>`],
+['q-kerikil','tk-armuzna','Kerikil tidak masuk kolam jumrah, atau tujuh kerikil dilempar sekaligus','Ulangi',
+`<ul><li>Kerikil yang tidak masuk ke dalam kolam (lubang) jumrah tidak dihitung, dan harus diganti dengan kerikil lain.</li><li>Kerikil yang mengenai tiang lalu jatuh ke dalam kolam dihitung sah.</li><li>Tujuh kerikil yang dilempar sekaligus hanya dihitung <b>satu</b> lontaran. Lontaran harus satu per satu.</li><li>Kerikil yang hilang boleh diganti kerikil dari Mina (bukan yang sudah ada di kolam jumrah).</li></ul>`],
+['q-badal-lontar','tk-armuzna','Jamaah lansia atau sakit mewakilkan lontaran jumrah','Boleh, dengan syarat',
+`<ul><li><b>Siapa yang boleh mewakilkan</b>: orang yang tidak mampu melontar sendiri karena sakit, lanjut usia, hamil berisiko, atau uzur lain, dan uzurnya diperkirakan tidak hilang sampai akhir waktu melontar.</li><li><b>Syarat wakil</b>: sedang berhaji pada tahun itu, dan melontar untuk dirinya sendiri terlebih dahulu.</li><li><b>Cara</b>: wakil melontar ketiga jumrah untuk dirinya, lalu mengulang ketiga jumrah untuk yang diwakili, dengan niat untuknya.</li></ul>
+${C('Mewakilkan lontaran tidak menggugurkan kewajiban mabit di Mina bagi yang tidak beruzur.')}`],
+['q-tanazul','tk-armuzna','Skema tanazul: tidak bermalam di tenda Mina, kembali ke hotel','Bergantung pada uzur',
+`<p>Tanazul adalah skema bagi sebagian jamaah yang hotelnya dekat Mina: setelah melontar jumrah aqabah pada 10 Dzulhijjah mereka kembali ke hotel, lalu datang lagi untuk melontar pada hari tasyriq. Skema ini dibahas dalam Mudzakarah Perhajian 2024 bersama skema murur.</p>
+<ul><li>Bagi jamaah yang <b>beruzur</b> (sakit, lansia, risiko tinggi, atau keselamatan terancam karena kepadatan), kewajiban mabit di Mina gugur tanpa dam.</li><li>Bagi jamaah yang <b>tidak beruzur</b> dan meninggalkan mabit Mina: 1 malam = 1 mud, 2 malam = 2 mud, seluruh malam = ${L('dam-1','dam')}.</li></ul>
+<p>Lihat ${L('wj-mina','Mabit di Mina')}.</p>`],
+
+['q-cukur-orang','tk-tahallul','Bolehkah jamaah yang masih berihram mencukur rambut temannya?','Boleh bila keduanya sudah masuk waktu cukur',
+`<p>Orang yang berihram dilarang menghilangkan rambut orang lain yang juga berihram, kecuali keduanya sudah sampai pada waktu cukur, yaitu:</p>
+<ul><li><b>Umrah</b>: keduanya sudah selesai sa'i.</li><li><b>Haji</b>: keduanya sudah lewat tengah malam 10 Dzulhijjah dan sudah selesai wuquf.</li></ul>
+<p>Dalam keadaan itu, ia boleh mencukur temannya lalu dicukur oleh temannya, atau mencukur rambutnya sendiri.</p>`],
+['q-cukur-sebelum-sai','tk-tahallul','Mencukur rambut umrah sebelum sa\'i','Fidyah, lalu cukur lagi setelah sa\'i',
+`${K('<ul><li>Mencukur sebelum sa\'i adalah melanggar larangan ihram (menghilangkan rambut). Jika 3 helai atau lebih dan dilakukan dengan sengaja: wajib '+L('dam-2','fidyah takhyir')+'. Jika lupa atau tidak tahu: menurut Syafi\'i tetap wajib fidyah, karena menghilangkan rambut termasuk pelanggaran jenis merusak.</li><li>Ia masih berihram. Setelah sa\'i, ia wajib mencukur lagi (minimal 3 helai) sebagai rukun umrah, baru kemudian tahallul.</li></ul>')}`],
+['q-lupa-cukur','tk-tahallul','Selesai sa\'i umrah, lupa cukur, lalu memakai pakaian biasa','Segera cukur; pakaian karena lupa tanpa fidyah',
+`<ul><li>Ia belum tahallul dan masih berihram, karena cukur adalah rukun umrah. Begitu ingat, ia segera melepas pakaian biasa dan mencukur, lalu boleh berpakaian biasa lagi.</li><li>Memakai pakaian biasa atau wewangian karena <b>lupa</b>: tidak ada fidyah.</li><li>Jika ia sempat memotong kuku atau mencukur rambut tubuh sebelum mencukur rambut kepala: wajib fidyah sesuai jumlahnya.</li><li>Jika ia <b>berhubungan suami istri</b> sebelum mencukur: umrahnya batal dan wajib meneruskan, mengqadha, serta membayar dam berat. Lihat ${L('lr-jima','Jima\'')}.</li></ul>`],
+
+['q-haid-tamattu','tk-perempuan','Haid sebelum sempat thawaf umrah tamattu\', padahal 8 Dzulhijjah sudah dekat','Ubah menjadi haji qiran',
+`<p>Kasus ini pernah dialami Aisyah radhiyallahu 'anha. Jika ia tidak akan suci sebelum berangkat ke Arafah:</p>
+<ol><li>Sebelum thawaf umrah, ia berniat <b>memasukkan haji ke dalam umrahnya</b> (<i>idkhal</i>). Dengan begitu ihramnya menjadi <b>haji qiran</b>.</li><li>Ia mengerjakan semua amalan haji (wuquf, mabit, melontar) dalam keadaan haid.</li><li>Setelah suci, ia thawaf ifadhah dan sa'i. Satu thawaf dan satu sa'i ini mencukupi untuk haji dan umrahnya.</li><li>Dam yang wajib adalah dam qiran (sama dengan dam tamattu\'), bukan dua dam.</li></ol>
+<p>Lihat ${L('alur-qiran','Manasik Haji Qiran')}.</p>`],
+['q-istihadhah','tk-perempuan','Darah istihadhah (darah penyakit) atau keputihan terus-menerus saat thawaf','Thawaf sah dengan cara khusus',
+`<p>Perempuan istihadhah dan orang yang air kencingnya terus menetes hukumnya seperti orang yang suci, dengan tata cara berikut:</p>
+<ol><li>Membersihkan tempat keluarnya darah dan memakai pembalut.</li><li>Berwudhu setelah masuk waktu (untuk thawaf: menjelang mulai thawaf).</li><li>Segera thawaf setelah berwudhu, tanpa menunda.</li><li>Satu wudhu untuk satu thawaf fardhu.</li></ol>
+<p>Thawafnya sah walaupun darah keluar saat thawaf.</p>`],
+['q-tanpa-mahram','tk-perempuan','Perempuan berhaji tanpa suami atau mahram','Boleh dengan rombongan perempuan terpercaya',
+`<p>Menurut madzhab Syafi'i, untuk haji wajib (haji Islam) perempuan boleh berangkat tanpa suami atau mahram bila bersama rombongan perempuan yang terpercaya (<i>niswah tsiqat</i>) dan perjalanannya aman. Untuk haji atau umrah sunnah, syaratnya lebih ketat, yaitu bersama suami atau mahram. Lihat ${L('mampu-wanita','Syarat tambahan bagi perempuan')}.</p>`],
+
+['q-beser','tk-lansia','Jamaah lansia yang beser atau memakai popok','Thawaf sah dengan wudhu setelah masuk waktu',
+`<p>Orang yang air kencingnya terus keluar (<i>salisul baul</i>) diperlakukan seperti perempuan istihadhah: membersihkan diri, mengganti popok, berwudhu menjelang thawaf, lalu segera thawaf. Thawafnya sah walaupun ada yang keluar saat thawaf. Satu wudhu untuk satu thawaf fardhu. Lihat ${L('q-istihadhah','istihadhah')}.</p>`],
+['q-badal-haji','tk-lansia','Jamaah wafat atau sakit berat sebelum wuquf','Dibadalkan hajinya',
+`<ul><li>Jamaah yang <b>wafat sebelum wuquf</b>, hajinya belum selesai. Jika haji itu haji wajib, ia dibadalkan hajinya oleh orang lain yang sudah berhaji untuk dirinya. Pemerintah menyelenggarakan badal haji bagi jamaah reguler yang wafat atau sakit berat.</li><li>Jamaah yang <b>tidak sadar</b> sepanjang waktu wuquf karena sakit, termasuk yang dibadalhajikan.</li><li>Jamaah yang <b>wafat sebelum thawaf ifadhah</b> (setelah wuquf) tidak dibebani badal thawaf ifadhah, sesuai Fatwa MUI No. 40 Tahun 2011.</li></ul>
+${C('Orang yang wafat dalam keadaan berihram tidak diberi wewangian dan (bagi laki-laki) kepalanya tidak ditutup ketika dikafani. Nabi ﷺ bersabda bahwa ia akan dibangkitkan pada hari kiamat dalam keadaan bertalbiyah (HR. Bukhari dan Muslim).')}`],
+
+['q-dam-tempat','tk-dam','Bolehkah dam haji tamattu\' disembelih di Indonesia?','Berbeda pendapat; buku ini mengikuti tanah haram',
+`${T(['Lembaga','Pendapat'],[
+['MUI (Fatwa No. 41 Tahun 2011)','Penyembelihan dam tamattu\' dan qiran wajib di tanah haram; di luar tanah haram tidak sah. Dagingnya boleh didistribusikan ke luar tanah haram bila ada kemaslahatan'],
+['Munas Alim Ulama NU 2025','Penyembelihan wajib di tanah haram; pendistribusian daging boleh di luar tanah haram bila dibutuhkan'],
+['Majelis Tarjih Muhammadiyah','Penyembelihan boleh di luar tanah haram, termasuk di Indonesia'],
+['Kementerian Haji dan Umrah','Memberi pilihan: di tanah haram atau di tanah air']])}
+${C('Buku ini mengikuti madzhab Syafi\'i dan jumhur ulama: dam disembelih di tanah haram. MUI juga mengatur pembayaran dam secara kolektif melalui lembaga resmi (Fatwa No. 52 Tahun 2014).')}`],
+['q-dam-puasa','tk-dam','Tidak mampu membayar dam tamattu\': kapan puasanya?','3 hari di tanah suci, 7 hari di tanah air',
+`<ul><li><b>3 hari</b>: dikerjakan setelah berihram haji dan sebelum hari nahr (paling utama 6, 7, dan 8 Dzulhijjah, agar tidak berpuasa pada hari Arafah). Menurut qaul jadid Syafi'i, tidak boleh berpuasa pada hari raya dan hari tasyriq.</li><li><b>7 hari</b>: setelah pulang ke tanah air.</li><li>Jika 3 hari itu terlewat, ia mengqadhanya di tanah air dengan memberi jarak antara puasa 3 hari dan 7 hari, yaitu 4 hari ditambah lama perjalanan pulang.</li></ul>`],
+['q-tamattu-madinah','tk-dam','Jamaah tamattu\' umrah dulu, lalu ke Madinah, lalu kembali ihram haji dari Bir Ali','Dam tamattu\' gugur',
+`<p>Salah satu syarat wajibnya dam tamattu' adalah tidak kembali ke miqat untuk berihram haji. Jika setelah umrah ia keluar ke Madinah lalu berihram haji dari miqat Dzul Hulaifah (Bir Ali) atau miqat lain, menurut madzhab Syafi'i <b>dam tamattu' gugur</b>, karena ia telah menempuh perjalanan dari miqat untuk hajinya.</p>
+<p>Lihat ${L('tamattu','Haji Tamattu\'')}.</p>`],
+['q-umrah-berulang-dam','tk-dam','Jamaah tamattu\' umrah sunnah berkali-kali sebelum haji. Apakah damnya bertambah?','Tidak, tetap satu dam',
+`<p>Dam tamattu' hanya satu, karena ia mengerjakan satu haji tamattu'. Umrah sunnah tambahan dari Tan'im atau Ji'ranah sebelum 8 Dzulhijjah tidak menambah dam. Jamaah tetap perlu menjaga tenaga untuk puncak haji.</p>`],
+['q-pilih-ifrad','tk-dam','Ingin menghindari dam: apakah lebih baik ifrad?','Boleh, dengan konsekuensi',
+`<p>Haji ifrad tidak wajib dam, dan menurut madzhab Syafi'i paling utama bila umrahnya dikerjakan pada tahun yang sama. Konsekuensinya: jamaah tetap berihram sejak miqat sampai hari nahr, sehingga larangan ihram berlaku lama. Bagi jamaah yang tiba jauh sebelum wuquf, tamattu' biasanya lebih ringan dijalani. Lihat ${L('alur-ifrad','Manasik Haji Ifrad')}.</p>`],
+
+['q-umrah-berulang','tk-umrah','Bolehkah umrah berkali-kali selama di Makkah?','Boleh, ihram dari tanah halal',
+`<ul><li>Boleh. Untuk setiap umrah, ihramnya dari tanah halal di luar tanah haram, misalnya Masjid Aisyah di Tan'im (paling dekat) atau Ji'ranah.</li><li>Jamaah haji tidak boleh memulai umrah sampai selesai seluruh amalan haji, termasuk melontar hari tasyriq.</li><li>Dalam rangkaian ini tetap disyaratkan mencukur pada setiap umrah. Bagi laki-laki, cukup memotong minimal 3 helai.</li></ul>`],
+['q-badal-umrah','tk-umrah','Umrah untuk orang tua yang sudah wafat atau tidak mampu','Boleh, pembadal sudah umrah untuk diri',
+`<p>Umrah boleh dibadalkan untuk orang yang sudah wafat atau tidak mampu secara permanen. Syaratnya, orang yang membadalkan sudah mengerjakan umrah untuk dirinya sendiri. Niatnya:</p>
+${A('نَوَيْتُ الْعُمْرَةَ عَنْ فُلَانٍ وَأَحْرَمْتُ بِهَا لِلّٰهِ تَعَالَى','Nawaitul \'umrata \'an fulān wa aḥramtu bihā lillāhi ta\'ālā. "Aku berniat umrah untuk (sebut nama) dan berihram dengannya karena Allah Ta\'ala."')}`],
+['q-qashar-makkah','tk-umrah','Selama di Makkah, apakah shalat boleh diqashar dan dijamak?','Bergantung lama tinggal',
+`<ul><li>Menurut madzhab Syafi'i, musafir yang berniat tinggal lebih dari 4 hari (tidak termasuk hari datang dan pergi) menjadi mukim begitu tiba. Jamaah Indonesia biasanya tinggal di Makkah berminggu-minggu, sehingga <b>tidak boleh qashar atau jamak</b> karena safar selama di Makkah.</li><li>Di Arafah dan Muzdalifah, jamaah menjamak shalat mengikuti sunnah Nabi ﷺ. Qashar di sana berlaku bagi yang statusnya musafir.</li><li>Shalat berjamaah di Masjidil Haram, yang pahalanya berlipat, lebih utama daripada shalat sendiri di hotel.</li></ul>`],
+['tj-tahallul','tk-tahallul','Apa beda tahallul awal dan tahallul tsani?','Syarat dan larangan yang tersisa',
+`<p>Pada 10 Dzulhijjah ada tiga amalan penentu tahallul: (1) melontar jumrah aqabah, (2) mencukur/memotong rambut, (3) thawaf ifadhah beserta sa'i (bila sa'i haji belum dikerjakan).</p>
+${T(['','Tahallul awal','Tahallul tsani'],[
+['Tercapai dengan','2 dari 3 amalan, dalam urutan apa pun','Ketiga amalan selesai'],
+['Yang menjadi halal','Pakaian biasa, menutup kepala, wewangian, minyak rambut, memotong kuku dan rambut, berburu','Semua larangan ihram'],
+['Yang masih haram','Jima\', bercumbu dengan syahwat, akad nikah','Tidak ada']])}
+<p>Lihat juga ${L('tahallul','Tahallul awal & tsani')}.</p>`],
+['tj-tamattu-tahallul','tk-tahallul','Benarkah haji tamattu\' melewati tiga kali tahallul?','Satu di umrah, dua di haji',
+`<p>Benar. Jamaah tamattu' mengerjakan umrah dan haji dengan dua ihram yang terpisah:</p>
+<ol><li><b>Tahallul umrah</b>: setelah thawaf, sa'i, dan cukur umrah. Semua larangan ihram berakhir sampai ia berihram haji (umumnya 8 Dzulhijjah).</li><li><b>Tahallul awal haji</b>: 2 dari 3 amalan pada hari nahr.</li><li><b>Tahallul tsani haji</b>: ketiga amalan selesai.</li></ol>
+<p>Jamaah <b>ifrad</b> dan <b>qiran</b> hanya mengalami dua kali tahallul (awal dan tsani), karena tetap berihram sejak miqat sampai hari nahr.</p>`],
+['tj-lepas-ihram','tk-tahallul','Bolehkah melepas kain ihram setelah tahallul awal padahal belum thawaf ifadhah?','Boleh, dan thawaf ifadhah memakai pakaian biasa',
+`<p><b>Boleh.</b> Inilah keringanan tahallul awal: larangan berpakaian biasa sudah berakhir walaupun thawaf ifadhah belum dikerjakan.</p>
+<ul><li>Ketika berangkat thawaf ifadhah dan sa'i, jamaah tidak perlu memakai kain ihram lagi. Cukup pakaian biasa yang suci dan menutup aurat.</li><li>Sampai thawaf ifadhah dan sa'i selesai, yang masih terlarang hanyalah jima', bercumbu dengan syahwat, dan akad nikah.</li></ul>
+${K('<p>Jika baru satu amalan yang dikerjakan (misalnya baru melontar jumrah aqabah), tahallul awal <b>belum</b> tercapai. Ia belum boleh berganti pakaian biasa sebelum mencukur rambut atau thawaf ifadhah. Memakai pakaian biasa sebelum itu terkena '+L('lr-pakaian','fidyah pakaian')+'.</p>')}`],
+['tj-ihram-thawaf','tk-thawaf','Jika thawaf ifadhah itu rukun, mengapa boleh dikerjakan tanpa kain ihram?','Kain ihram bukan syarat sah thawaf',
+`<p>Kain ihram bukan syarat sah thawaf. Ia hanya konsekuensi dari larangan berpakaian biasa selama berihram, dan larangan itu sudah berakhir dengan tahallul awal.</p>
+<p>Syarat sah thawaf adalah suci dari hadats dan najis, menutup aurat (laki-laki: antara pusar dan lutut; perempuan: seluruh tubuh selain wajah dan telapak tangan), dan syarat-syarat lain di bab ${L('thawaf-syarat','Syarat sah thawaf')}.</p>
+<p>Rukun tetap harus tertib: ihram didahulukan, wuquf sebelum thawaf ifadhah dan cukur, dan sa'i setelah thawaf. Antara thawaf ifadhah dan cukur tidak disyaratkan urutan, sehingga cukur boleh didahulukan.</p>`],
+['tj-rukun-wajib','tk-thawaf','Thawaf ifadhah itu rukun atau wajib haji?','Rukun; tidak bisa diganti dam dan tidak bisa dibadalkan',
+`<p>Thawaf ifadhah adalah <b>rukun haji</b>. Haji tidak sah tanpanya, dan tidak bisa diganti dengan dam.</p>
+${T(['Aspek','Rukun haji','Wajib haji'],[
+['Jika ditinggalkan','Haji tidak sah atau belum selesai','Haji sah, wajib dam (berdosa bila sengaja)'],
+['Diganti dam?','Tidak','Ya'],
+['Diwakilkan orang lain?','Tidak. Thawaf ifadhah tidak sah dibadalkan (Fatwa MUI No. 40 Tahun 2011)','Hanya melontar jumrah yang boleh diwakilkan bagi yang beruzur. Mabit tidak bisa diwakilkan; bagi yang beruzur, gugur tanpa dam'],
+['Daftarnya',L('haji-rukun','Ihram, wuquf, thawaf ifadhah, sa\'i, cukur, tertib'),L('haji-wajib','Ihram dari miqat, mabit Muzdalifah, jumrah aqabah, jumrah tasyriq, mabit Mina, thawaf wada\', menjauhi larangan ihram')]])}`],
+['tj-ifadhah-waktu','tk-thawaf','Kapan batas waktu thawaf ifadhah? Bagaimana jika tertunda?','Perbandingan 4 madzhab dan Fatwa MUI',
+`<p><b>Awal waktu</b>: menurut Syafi'i dan Hanbali sejak lewat tengah malam 10 Dzulhijjah; menurut Hanafi dan Maliki sejak terbit fajar 10 Dzulhijjah. <b>Waktu utama</b>: hari nahr, setelah melontar jumrah aqabah dan mencukur.</p>
+${T(['Madzhab','Batas akhir','Jika melewati batas'],[
+['Syafi\'i &amp; Hanbali','Tidak ada batas akhir','Sah tanpa dam; makruh menunda tanpa uzur, dan tetap terikat larangan jima\' sampai mengerjakannya'],
+['Maliki','Akhir bulan Dzulhijjah','Sah, wajib dam'],
+['Hanafi','Akhir hari nahr (terbenam matahari 12 Dzulhijjah)','Sah, wajib dam seekor kambing']])}
+<h3>Ketentuan Fatwa MUI No. 40 Tahun 2011</h3>
+<ol><li>Thawaf ifadhah adalah rukun haji; haji tanpanya tidak sah.</li><li><b>Badal thawaf ifadhah tidak sah.</b></li><li>Jamaah sakit boleh thawaf dengan alat bantu (kursi roda, skuter).</li><li>Jika dokter menyatakan belum memungkinkan thawaf, sendiri maupun dengan alat bantu, pelaksanaannya ditunda sampai memungkinkan.</li><li>Jamaah yang wafat sebelum thawaf ifadhah tidak dibebani badal.</li></ol>
+${K('<p>Jamaah yang telanjur pulang ke tanah air sebelum thawaf ifadhah, hajinya belum selesai. Ia tetap terikat larangan jima\', bercumbu, dan akad nikah, dan wajib kembali ke Makkah untuk mengerjakan thawaf ifadhah (beserta sa\'i bila belum).</p>')}`],
+['tj-haid','tk-perempuan','Bagaimana jamaah perempuan yang haid sebelum thawaf ifadhah?','Urutan solusi dari yang utama',
+`<p>Perempuan haid tetap mengerjakan semua amalan haji (wuquf, mabit, melontar) kecuali thawaf, karena suci dari hadats adalah syarat sah thawaf. Solusinya berurutan:</p>
+<h3>1. Menunggu suci (utama)</h3>
+<p>Jika masa tinggal di Makkah mencukupi, ia menunggu sampai darah berhenti, mandi wajib, lalu thawaf ifadhah dan sa'i. Jika darah keluar lagi saat sa'i, sa'inya tetap sah karena sa'i tidak mensyaratkan suci.</p>
+<h3>2. Memanfaatkan jeda berhentinya darah (naqa')</h3>
+<p>Jika darah terputus-putus, sebagian ulama Syafi'iyah (<i>qaul talfiq</i>) menghukumi masa jeda itu sebagai suci, sehingga ia boleh mandi dan thawaf pada masa jeda.</p>
+${C('Pendapat mu\'tamad madzhab Syafi\'i adalah <i>qaul sahb</i>: jeda di antara dua darah (dalam batas 15 hari) tetap dihitung haid. <i>Qaul talfiq</i> dipakai sebagai jalan keluar ketika jadwal pulang mendesak. Keputusannya dibicarakan dengan pembimbing ibadah.')}
+<h3>3. Keadaan darurat: jadwal pulang tidak bisa ditunda</h3>
+<ul><li>Ibnu Taimiyah membolehkan thawaf dalam keadaan haid karena darurat, dengan mandi dan memakai pembalut rapat agar masjid tidak terkena darah.</li><li>Menurut madzhab Hanafi, thawaf ifadhah dalam keadaan haid sah tetapi wajib dam seekor <b>unta (badanah)</b>. Dam itu gugur bila ia mengulang thawaf dalam keadaan suci selama masih di Makkah.</li></ul>
+<h3>4. Antisipasi</h3>
+<ul><li>Obat penunda haid boleh dipakai, dengan resep dan pengawasan dokter.</li><li>Segera lapor kepada ketua kloter atau pembimbing ibadah agar dicarikan waktu atau pergeseran jadwal kepulangan bila memungkinkan.</li></ul>
+<p><b>Thawaf wada'</b> gugur bagi perempuan haid tanpa dam. Lihat ${L('wj-wada','Thawaf wada\'')}.</p>`],
+['tj-cukur-tamattu','tk-tahallul','Jamaah tamattu\' sudah cukur saat umrah. Apakah 10 Dzulhijjah masih harus cukur?','Ya, cukur pada haji adalah rukun',
+`<p><b>Ya, wajib</b>, bukan sekadar sunnah. Mencukur adalah rukun tersendiri pada umrah dan pada haji. Cukur pada 10 Dzulhijjah sekaligus menjadi salah satu penentu tahallul awal.</p>
+<ul><li><b>Laki-laki</b>: saat umrah tamattu' dianjurkan memendekkan saja, agar masih ada rambut untuk dicukur gundul pada hari nahr (gundul lebih utama, dengan doa Nabi ﷺ untuk orang yang mencukur gundul).</li><li><b>Perempuan</b>: cukup memotong ujung rambut kira-kira seruas jari, baik saat umrah maupun haji; tidak mencukur gundul.</li><li><b>Kepala sudah gundul</b> dan rambut belum tumbuh: menurut Syafi'i, rukun mencukur gugur karena tidak ada rambut, dan disunnahkan menjalankan pisau cukur di kepala. (Menurut Hanafi, menjalankan pisau itu wajib.)</li></ul>`],
+['tj-cukur-tsani','tk-tahallul','Kalau sudah cukur, tahallul tsani bagaimana?','Cukur hanya sekali dalam rangkaian haji',
+`<p>Tidak perlu mencukur lagi. <b>Dalam rangkaian haji, mencukur hanya dilakukan satu kali.</b> Yang berubah hanyalah kapan cukur itu menjadi penentu tahallul:</p>
+${T(['Urutan amalan','Tahallul awal tercapai setelah','Tahallul tsani tercapai setelah'],[
+['Jumrah aqabah → cukur → thawaf ifadhah + sa\'i','Cukur','Selesai sa\'i'],
+['Jumrah aqabah → thawaf ifadhah + sa\'i → cukur','Selesai sa\'i','Cukur'],
+['Cukur → thawaf ifadhah + sa\'i → jumrah aqabah','Selesai sa\'i','Jumrah aqabah']])}`],
+['tj-nafar','tk-armuzna','Apa beda nafar awal dan nafar tsani?','Waktu keluar Mina, mabit, kerikil',
+`${T(['Aspek','Nafar awal','Nafar tsani'],[
+['Keluar dari Mina','12 Dzulhijjah, setelah melontar dan sebelum matahari terbenam','13 Dzulhijjah, setelah melontar'],
+['Mabit di Mina','2 malam (11 dan 12)','3 malam (11, 12, 13)'],
+['Melontar','10, 11, 12 Dzulhijjah','10, 11, 12, 13 Dzulhijjah'],
+['Jumlah kerikil','49 (7 + 21 + 21)','70 (7 + 21 + 21 + 21)'],
+['Hukum','Boleh','Lebih utama (mengikuti Nabi ﷺ)']])}
+${A('فَمَنْ تَعَجَّلَ فِيْ يَوْمَيْنِ فَلَا إِثْمَ عَلَيْهِ وَمَنْ تَأَخَّرَ فَلَا إِثْمَ عَلَيْهِ لِمَنِ اتَّقَى','"Barangsiapa ingin cepat (meninggalkan Mina) setelah dua hari, tidak ada dosa baginya. Dan barangsiapa ingin menangguhkan, tidak ada dosa pula baginya, bagi orang yang bertakwa." (QS. Al-Baqarah: 203)')}
+${K('<p>Jika matahari 12 Dzulhijjah terbenam sementara jamaah masih di Mina, ia wajib mabit malam 13 dan melontar pada 13 Dzulhijjah. Jika ia sudah berangkat keluar Mina tetapi tertahan (misalnya macet) sampai matahari terbenam, menurut pendapat yang lebih kuat ia boleh meneruskan nafar.</p>')}
+<p>Lihat juga ${L('wj-tasyriq','Melontar jumrah hari tasyriq')} dan ${L('wj-mina','Mabit di Mina')}.</p>`],
+['tj-nafar-ifadhah','tk-armuzna','Thawaf ifadhah sebelum atau sesudah nafar?','Dua pilihan, keduanya sah',
+`<p>Nafar (awal maupun tsani) hanya mempercepat atau menunda keluarnya jamaah dari Mina. Nafar tidak menggugurkan thawaf ifadhah. Ada dua pilihan, dan keduanya sah:</p>
+<ol><li><b>Thawaf ifadhah sesudah nafar</b> (umum pada jamaah Indonesia): jamaah tinggal di Mina 10–12 Dzulhijjah dalam keadaan tahallul awal, lalu setelah nafar beristirahat di hotel dan mengerjakan thawaf ifadhah dan sa'i ketika kondisi fisik sudah pulih.</li><li><b>Thawaf ifadhah pada 10 Dzulhijjah</b>, mengikuti Nabi ﷺ: setelah jumrah aqabah dan cukur, ke Masjidil Haram untuk thawaf ifadhah dan sa'i, lalu kembali ke Mina.</li></ol>`],
+['tj-kembali-mina','tk-armuzna','Thawaf ifadhah 10 Dzulhijjah lalu kembali ke Mina, apakah dianggap nafar?','Tidak; mabit Mina tetap wajib',
+`<p><b>Tidak dianggap nafar.</b> Nafar baru berlaku setelah melontar pada hari tasyriq, paling cepat 12 Dzulhijjah. Nabi ﷺ sendiri thawaf ifadhah pada hari nahr lalu kembali ke Mina (HR. Muslim).</p>
+<p>Karena kewajiban mabit di Mina masih berlaku, jamaah harus kembali dan berada di Mina <b>lebih dari separuh malam</b> pada malam 11, 12 (dan 13 bagi nafar tsani). Lihat ${L('wj-mina','Mabit di Mina')}.</p>`],
+['tj-malam','tk-armuzna','Malam 9 dan malam 10 Dzulhijjah bermalam di mana?','Mina (sunnah) dan Muzdalifah (wajib)',
+`${T(['Malam','Tempat','Hukum','Amalan'],[
+['Malam 9 Dzh (setelah hari tarwiyah)','Mina','Sunnah','Shalat 5 waktu di Mina, berangkat ke Arafah setelah matahari terbit 9 Dzh'],
+['Malam 10 Dzh (setelah wuquf)','Muzdalifah','Wajib','Shalat maghrib-isya jamak takhir, mengambil kerikil, mabit']])}
+<ul><li>Jamaah haji reguler Indonesia umumnya langsung diberangkatkan dari Makkah ke Arafah pada 8 Dzulhijjah. Hajinya tetap sah dan tanpa dam, karena mabit di Mina malam 9 hukumnya sunnah.</li><li><b>Kerikil</b>: kecil, kira-kira sebesar biji kacang. Minimal 7 butir untuk jumrah aqabah; boleh langsung 49 (nafar awal) atau 70 (nafar tsani). Sisanya boleh diambil di Mina.</li><li><b>Meninggalkan Muzdalifah</b>: boleh setelah lewat tengah malam, karena mabit Muzdalifah sudah tercapai dengan hadir sesaat pada paruh kedua malam.</li></ul>
+<p>Lihat ${L('wj-muzdalifah','Mabit di Muzdalifah')} dan ${L('sn-tarwiyah','Sunnah hari tarwiyah')}.</p>`]
+];
+
+
+/* data Penentu DAM */
+const DT=[
+['Haji tamattu\' atau qiran','Jenis 1: tartib & taqdir','Seekor kambing; jika tidak mampu, puasa 3 hari di tanah suci + 7 hari di tanah air.','tamattu'],
+['Melewati miqat tanpa ihram (tidak kembali)','Jenis 1: tartib & taqdir','Seekor kambing; jika tidak mampu, puasa 10 hari (3 + 7).','wj-miqat'],
+['Tidak mabit di Muzdalifah tanpa uzur','Jenis 1: tartib & taqdir','Seekor kambing; jika tidak mampu, puasa 10 hari (3 + 7).','wj-muzdalifah'],
+['Tidak mabit di Mina 1 malam','Mud','1 mud makanan pokok.','wj-mina'],
+['Tidak mabit di Mina 2 malam','Mud','2 mud makanan pokok.','wj-mina'],
+['Tidak mabit di Mina seluruh malam','Jenis 1: tartib & taqdir','Seekor kambing; jika tidak mampu, puasa 10 hari (3 + 7).','wj-mina'],
+['Tertinggal 1 atau 2 kerikil lontaran','Mud','1 mud per kerikil.','wj-tasyriq'],
+['Tertinggal 3 kerikil atau lebih / seluruh lontaran','Jenis 1: tartib & taqdir','Seekor kambing; jika tidak mampu, puasa 10 hari (3 + 7).','wj-tasyriq'],
+['Tidak thawaf wada\' (bukan haid/nifas)','Jenis 1: tartib & taqdir','Seekor kambing; jika tidak mampu, puasa 10 hari (3 + 7). Gugur jika kembali sebelum jarak qashar.','wj-wada'],
+['Tertinggal wuquf (fawat)','Jenis 1 + qadha','Tahallul dengan umrah, qadha tahun depan, dam kambing atau puasa 10 hari.','wuquf-fawat'],
+['Mencukur/mencabut 1 atau 2 helai rambut','Mud','1 mud per helai.','lr-rambut'],
+['Mencukur 3 helai rambut atau lebih','Jenis 2: takhyir & taqdir','Pilih: kambing, atau puasa 3 hari, atau 3 sha\' untuk 6 fakir miskin.','lr-rambut'],
+['Memotong 3 kuku atau lebih','Jenis 2: takhyir & taqdir','Pilih: kambing, atau puasa 3 hari, atau 3 sha\' untuk 6 fakir miskin.','lr-kuku'],
+['Laki-laki memakai pakaian berjahit / menutup kepala','Jenis 2: takhyir & taqdir','Pilih: kambing, atau puasa 3 hari, atau 3 sha\' untuk 6 fakir miskin. Gugur bila karena lupa atau tidak tahu.','lr-pakaian'],
+['Perempuan menutup wajah / memakai sarung tangan','Jenis 2: takhyir & taqdir','Pilih: kambing, atau puasa 3 hari, atau 3 sha\' untuk 6 fakir miskin. Gugur bila karena lupa atau tidak tahu.','lr-wanita'],
+['Memakai wewangian / minyak rambut','Jenis 2: takhyir & taqdir','Pilih: kambing, atau puasa 3 hari, atau 3 sha\' untuk 6 fakir miskin. Gugur bila karena lupa atau tidak tahu.','lr-wangi'],
+['Bercumbu dengan syahwat','Jenis 2: takhyir & taqdir','Pilih: kambing, atau puasa 3 hari, atau 3 sha\' untuk 6 fakir miskin.','lr-mubasyarah'],
+['Jima\' sebelum tahallul awal','Jenis 3: tartib & ta\'dil + haji batal','Haji batal, wajib diteruskan dan diqadha. Dam: unta → sapi → 7 kambing → makanan senilai unta → puasa per mud.','lr-jima'],
+['Jima\' setelah tahallul awal','Kambing','Haji tidak batal; wajib dam seekor kambing.','lr-jima'],
+['Membunuh binatang buruan','Jenis 4: takhyir & ta\'dil','Pilih: hewan sepadan, atau makanan senilai hewan itu, atau puasa 1 hari per mud.','lr-buruan'],
+['Memotong pohon tanah haram','Jenis 4: takhyir & ta\'dil','Pohon besar: sapi; kecil: kambing; atau makanan senilainya, atau puasa per mud.','lr-pohon'],
+['Terhalang (ihshar)','Jenis 3: tartib & ta\'dil','Kambing di tempat terhalang, lalu cukur; jika tidak mampu: makanan senilai, lalu puasa per mud.','dam-3'],
+['Akad nikah saat ihram','Tanpa dam','Akad tidak sah dan diulang setelah tahallul.','lr-nikah'],
+['Meninggalkan rukun (thawaf, sa\'i, cukur)','Tidak bisa diganti dam','Wajib dikerjakan; belum tahallul sampai dikerjakan.','haji-rukun']
+];
+
+const DL={'rukun-ihram':['doa-ihram'],'ihram-niat':['doa-ihram'],'ihram-talbiyah':['doa-ihram'],'ihram-sunnah':['doa-safar','doa-ihram'],'ur-ihram':['doa-ihram'],'rukun-thawaf':['doa-masjid','doa-thawaf','doa-zamzam'],'thawaf-sunnah':['doa-thawaf','doa-zamzam'],'ur-thawaf':['doa-masjid','doa-thawaf','doa-zamzam'],'sn-makkah':['doa-masjid','doa-thawaf'],'rukun-sai':['doa-sai'],'sai-sunnah':['doa-sai'],'ur-sai':['doa-sai'],'rukun-wuquf':['doa-arafah'],'wuquf-amalan':['doa-arafah'],'sn-arafah':['doa-arafah'],'wj-muzdalifah':['doa-muzdalifah'],'sn-muzdalifah':['doa-muzdalifah'],'wj-aqabah':['doa-jumrah','doa-nahr'],'wj-tasyriq':['doa-jumrah','doa-tasyriq'],'wj-mina':['doa-tasyriq'],'sn-mina':['doa-jumrah','doa-nahr','doa-tasyriq'],'rukun-cukur':['doa-nahr'],'cukur-kadar':['doa-nahr'],'ur-cukur':['doa-nahr'],'wj-wada':['doa-pulang'],'alur-umrah':['doa-ihram','doa-thawaf','doa-sai'],'alur-haji':['doa-arafah','doa-muzdalifah','doa-jumrah','doa-tasyriq'],'alur-qiran':['doa-ihram','doa-thawaf','doa-sai','doa-arafah','doa-jumrah'],'alur-ifrad':['doa-ihram','doa-thawaf','doa-sai','doa-arafah','doa-jumrah']};
+const R=[['wj-miqat','Miqat','Ihram','w'],['rukun-thawaf','Masjidil Haram','Thawaf qudum / umrah','s'],['sn-tarwiyah','Mina','8 Dzh · tarwiyah','s'],['rukun-wuquf','Arafah','9 Dzh · wuquf','r'],['wj-muzdalifah','Muzdalifah','Malam 10 · mabit','w'],['wj-aqabah','Mina','10 Dzh · jumrah aqabah','w'],['rukun-cukur','Mina','Cukur · tahallul awal','r'],['rukun-thawaf','Masjidil Haram','Ifadhah & sa\'i','r'],['wj-mina','Mina','11–13 · mabit & jumrah','w'],['wj-wada','Makkah','Thawaf wada\'','w']];
+document.getElementById('track').innerHTML=R.map(r=>`<button class="st" type="button" data-go="${r[0]}"><span class="dot ${r[3]==='r'?'r':r[3]==='s'?'s':''}"></span><b>${r[1]}</b><small>${r[2]}</small></button>`).join('');
+
+const by={},kids={},order=[];
+N.forEach(n=>{by[n[0]]=n;(kids[n[1]]=kids[n[1]]||[]).push(n[0])});
+const walk=p=>(kids[p]||[]).forEach(id=>{order.push(id);walk(id)});walk('');
+const anc=id=>{const a=[];let p=by[id][1];while(p){a.unshift(p);p=by[p][1]}return a};
+const open=new Set();
+const tree=document.getElementById('tree'),art=document.getElementById('art'),q=document.getElementById('q'),res=document.getElementById('res'),aside=document.getElementById('aside'),navbtn=document.getElementById('navbtn');
+let cur='beranda';
+const branch=p=>(kids[p]||[]).map(id=>{const h=kids[id];return `<li class="${p===''?'top':''}"><div><button class="tg ${h?'':'no'}" type="button" data-t="${id}" aria-label="Buka tutup" aria-expanded="${open.has(id)}">${open.has(id)?'▾':'▸'}</button><a href="#${id}" class="${id===cur?'on':''}">${by[id][2]}</a></div>${h?`<ul class="${open.has(id)?'':'hide'}">${branch(id)}</ul>`:''}</li>`}).join('');
+const drawTree=()=>{tree.innerHTML=branch('')};
+const strip=s=>s.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+function show(id){
+ if(!by[id])id='beranda';cur=id;const n=by[id];
+ anc(id).forEach(a=>open.add(a));if(kids[id])open.add(id);
+ const cr=anc(id).map(a=>`<a href="#${a}">${by[a][2]}</a><span>›</span>`).join('');
+ const ch=kids[id]||[];
+ const i=order.indexOf(id),pv=order[i-1],nx=order[i+1];
+ const dl=DL[id]?`<div class="box d"><b>Doa ma'tsur untuk bab ini</b>${DL[id].map(d=>L(d,by[d][2])).join(' · ')}</div>`:'';
+ art.innerHTML=`<div class="crumb">${id==='beranda'?'<span>Beranda</span>':`<a href="#beranda">Beranda</a><span>›</span>`+cr}</div><h2>${n[2]}</h2>${n[4]}${dl}
+ ${ch.length?`<div class="kids"><h4>Sub-bab ${n[2]}</h4>${ch.map(c=>`<a class="card" href="#${c}"><b>${by[c][2]}</b><span>${by[c][3]}</span>${kids[c]?`<em>${kids[c].length} sub-bab</em>`:''}</a>`).join('')}</div>`:''}
+ ${id==='beranda'?`<div class="kids"><h4>Bab utama</h4>${kids[''].filter(c=>c!=='beranda').map(c=>`<a class="card" href="#${c}"><b>${by[c][2]}</b><span>${by[c][3]}</span></a>`).join('')}</div>`:''}
+ <div class="pn">${pv?`<a href="#${pv}"><span>Sebelumnya</span>‹ ${by[pv][2]}</a>`:'<i></i>'}${nx?`<a href="#${nx}" style="text-align:right"><span>Berikutnya</span>${by[nx][2]} ›</a>`:''}</div>`;
+ drawTree();
+ if(id==='dam-cek')damTool();
+}
+function damTool(){
+ const s=document.getElementById('damsel'),o=document.getElementById('damout');
+ s.innerHTML=DT.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join('');
+ const up=()=>{const d=DT[s.value];o.innerHTML=`<div class="box d"><span class="tag">${d[1]}</span><p>${d[2]}</p><p><a href="#${d[3]}">Baca penjelasan lengkap ›</a></p></div>`};
+ s.addEventListener('change',up);up();
+}
+function route(){
+ const id=(location.hash||'#beranda').slice(1);show(id);
+ if(window.innerWidth<900){aside.classList.add('shut');navbtn.setAttribute('aria-expanded','false')}
+ const top=art.getBoundingClientRect().top+window.scrollY-12;if(window.scrollY>top)window.scrollTo(0,top);
+}
+tree.addEventListener('click',e=>{const t=e.target.closest('.tg');if(!t)return;const id=t.dataset.t;open.has(id)?open.delete(id):open.add(id);drawTree()});
+document.getElementById('track').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)location.hash=b.dataset.go});
+navbtn.addEventListener('click',()=>{const s=aside.classList.toggle('shut');navbtn.setAttribute('aria-expanded',String(!s))});
+q.addEventListener('input',()=>{
+ const v=q.value.trim().toLowerCase();
+ if(!v){res.classList.add('hide');tree.classList.remove('hide');return}
+ const hits=N.filter(n=>(n[2]+' '+n[3]+' '+strip(n[4])).toLowerCase().includes(v));
+ res.innerHTML=hits.length?hits.slice(0,40).map(n=>`<a href="#${n[0]}">${n[2]}<span>${anc(n[0]).map(a=>by[a][2]).join(' › ')||'Bab utama'}</span></a>`).join(''):'<p>Tidak ditemukan. Coba kata lain, misalnya "jumrah" atau "fidyah".</p>';
+ res.classList.remove('hide');tree.classList.add('hide');
+});
+art.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const d=b.closest('.doa');const txt=[d.querySelector('h5').firstChild.textContent,d.querySelector('.ar').textContent,d.querySelector('.lat').textContent,d.querySelector('.art').textContent,d.querySelector('.src').textContent].join('\n');
+ const done=ok=>{b.textContent=ok?'Tersalin':'Gagal menyalin';setTimeout(()=>b.textContent='Salin',1600)};
+ if(window.AndroidApp){try{window.AndroidApp.copy(txt);done(true)}catch(err){done(false)}return}try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(err){done(false)}});
+window.addEventListener('hashchange',route);
+if(window.innerWidth>=900)aside.classList.remove('shut');
+show((location.hash||'#beranda').slice(1));
+}
+</script>
+</body>
+</html>
